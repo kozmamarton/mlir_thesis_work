@@ -1,33 +1,33 @@
 ext_add_ad_2d_ differential benchmark
-timestamp_utc: 2026-11-09T12:00:58Z
+timestamp_utc: 2026-11-20T09:15:48Z
 target: gpu_v100
-size: 2048x2048x20
+size: 4096x4096x20
 samples: 20
-cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
-gpu_model: Tesla V100S-PCIE-32GB
+cpu_model: Intel(R) Xeon(R) Gold 5118 CPU @ 2.30GHz
+gpu_model: Tesla V100-PCIE-16GB
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_ext_add_ad_2d/results/diff_gpu_v100/raw/20261109T120058Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_ext_add_ad_2d/results/diff_gpu_v100/raw/20261120T091548Z.log
 ----------------------------------------------------------------
 kernel: ext_add_ad_2d_
 target: gpu_v100
-gpu: Tesla V100S-PCIE-32GB (sm_70, device 0)
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
 prefetch: yes
-size: im=2048 jm=2048 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
 compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
-global im = 2048
-global jm = 2048
+global im = 4096
+global jm = 4096
 
 arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
-0    adx2d        f32  2D        4194304            0            0            0            0            0            0            0 yes
-1    ady2d        f32  2D        4194304            0            0            0            0            0            0            0 yes
-2    advua        f32  2D        4194304            0            0            0            0            0            0            0 no
-3    advva        f32  2D        4194304            0            0            0            0            0            0            0 no
+0    adx2d        f32  2D       16777216            0            0            0            0            0            0            0 yes
+1    ady2d        f32  2D       16777216            0            0            0            0            0            0            0 yes
+2    advua        f32  2D       16777216            0            0            0            0            0            0            0 no
+3    advva        f32  2D       16777216            0            0            0            0            0            0            0 no
 
 result: PASS (0 of 4 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
-time_old_ms: median 0.122 avg 0.123 min 0.117
-time_new_ms: median 0.121 avg 0.121 min 0.118
-time_cuda_ms: median 0.115 avg 0.115 min 0.112
-speedup_new_vs_old (median): 1.005
-speedup_new_vs_cuda (median): 0.944
-SUMMARY kernel=ext_add_ad_2d_ status=PASS mismatched_arrays=0 arrays=4 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=0.122 new_median_ms=0.121 cuda_median_ms=0.115 speedup=1.005 speedup_new_vs_cuda=0.944
+time_old_ms: median 0.502 avg 0.503 min 0.500
+time_new_ms: median 0.501 avg 0.502 min 0.500
+time_cuda_ms: median 0.493 avg 0.493 min 0.493
+speedup_new_vs_old (median): 1.001
+speedup_new_vs_cuda (median): 0.984
+SUMMARY kernel=ext_add_ad_2d_ status=PASS mismatched_arrays=0 arrays=4 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=0.502 new_median_ms=0.501 cuda_median_ms=0.493 speedup=1.001 speedup_new_vs_cuda=0.984

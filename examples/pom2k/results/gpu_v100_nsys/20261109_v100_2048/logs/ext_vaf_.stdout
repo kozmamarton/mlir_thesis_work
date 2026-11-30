@@ -1,0 +1,44 @@
+kernel: ext_vaf_
+target: gpu_v100
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
+prefetch: yes
+size: im=2048 jm=2048 kb=20
+samples: 10
+compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
+global alpha = 1.25256276
+global dte = 1.15305448
+global grav = 0.580879629
+global im = 2048
+global imm1 = 2047
+global jm = 2048
+
+arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
+0    vaf          f32  2D        4194304            0            0            0            0            0            0            0 yes
+1    ady2d        f32  2D        4194304            0            0            0            0            0            0            0 no
+2    advva        f32  2D        4194304            0            0            0            0            0            0            0 no
+3    arv          f32  2D        4194304            0            0            0            0            0            0            0 no
+4    cor          f32  2D        4194304            0            0            0            0            0            0            0 no
+5    d            f32  2D        4194304            0            0            0            0            0            0            0 no
+6    ua           f32  3D       83886080            0            0            0            0            0            0            0 no
+7    dx           f32  2D        4194304            0            0            0            0            0            0            0 no
+8    el           f32  2D        4194304            0            0            0            0            0            0            0 no
+9    elb          f32  2D        4194304            0            0            0            0            0            0            0 no
+10   elf          f32  2D        4194304            0            0            0            0            0            0            0 no
+11   e_atmos      f32  2D        4194304            0            0            0            0            0            0            0 no
+12   dry2d        f32  2D        4194304            0            0            0            0            0            0            0 no
+13   wvsurf       f32  2D        4194304            0            0            0            0            0            0            0 no
+14   wvbot        f32  2D        4194304            0            0            0            0            0            0            0 no
+15   h            f32  2D        4194304            0            0            0            0            0            0            0 no
+16   vab          f32  2D        4194304            0            0            0            0            0            0            0 no
+
+result: PASS (0 of 17 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
+time_old_ms: median 0.534 avg 0.536 min 0.521
+time_new_ms: median 0.406 avg 0.403 min 0.390
+time_cuda_ms: median 0.484 avg 0.485 min 0.483
+speedup_new_vs_old (median): 1.314
+speedup_new_vs_cuda (median): 1.190
+SUMMARY kernel=ext_vaf_ status=PASS mismatched_arrays=0 arrays=17 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=0.534 new_median_ms=0.406 cuda_median_ms=0.484 speedup=1.314 speedup_new_vs_cuda=1.190
+Generating '/tmp/nsys-report-d9a2.qdstrm'
+[1/1] [0%                          ] ext_vaf_.nsys-rep[1/1] [0%                          ] ext_vaf_.nsys-rep[1/1] [8%                          ] ext_vaf_.nsys-rep[1/1] [9%                          ] ext_vaf_.nsys-rep[1/1] [10%                         ] ext_vaf_.nsys-rep[1/1] [=============58%            ] ext_vaf_.nsys-rep[1/1] [========================100%] ext_vaf_.nsys-rep[1/1] [========================100%] ext_vaf_.nsys-rep
+Generated:
+    /home/mkozma/mlir_onlab/examples/pom2k/results/gpu_v100_nsys/20261109_v100_2048/rep/ext_vaf_.nsys-rep

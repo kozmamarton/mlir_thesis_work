@@ -1,2 +1,2 @@
 timestamp,kernel,target,size,samples,cpu_model,gpu_model,status,mismatched_arrays,old_median_ms,new_median_ms,cuda_median_ms,speedup,speedup_new_vs_cuda,raw_output_file
-"2026-11-09T12:03:26Z","ext_advt1_","gpu_v100","2048x2048x20","20","Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz","Tesla V100S-PCIE-32GB","PASS","0","13.559","13.244","12.991","1.024","0.981","/home/mkozma/mlir_onlab/examples/pom2k/pom2k_advt1/results/diff_gpu_v100/raw/20261109T120326Z.log"
+"2026-11-20T10:21:55Z","ext_advt1_","gpu_v100","4096x4096x20","20","Intel(R) Xeon(R) Gold 5118 CPU @ 2.30GHz","Tesla V100-PCIE-16GB","PASS","0","5257.069","5251.672","5893.281","1.001","1.122","/home/mkozma/mlir_onlab/examples/pom2k/pom2k_advt1/results/diff_gpu_v100/raw/20261120T102155Z.log"

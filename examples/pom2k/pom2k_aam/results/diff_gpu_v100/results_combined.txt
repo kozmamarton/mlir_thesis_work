@@ -1,38 +1,38 @@
 ext_aam_ differential benchmark
-timestamp_utc: 2026-11-09T12:00:23Z
+timestamp_utc: 2026-11-20T08:59:18Z
 target: gpu_v100
-size: 2048x2048x20
+size: 4096x4096x20
 samples: 20
-cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
-gpu_model: Tesla V100S-PCIE-32GB
+cpu_model: Intel(R) Xeon(R) Gold 5118 CPU @ 2.30GHz
+gpu_model: Tesla V100-PCIE-16GB
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_aam/results/diff_gpu_v100/raw/20261109T120023Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_aam/results/diff_gpu_v100/raw/20261120T085918Z.log
 ----------------------------------------------------------------
 kernel: ext_aam_
 target: gpu_v100
-gpu: Tesla V100S-PCIE-32GB (sm_70, device 0)
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
 prefetch: yes
-size: im=2048 jm=2048 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
 compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
 global horcon = 0.587375224
-global im = 2048
-global imm1 = 2047
-global jm = 2048
-global jmm1 = 2047
+global im = 4096
+global imm1 = 4095
+global jm = 4096
+global jmm1 = 4095
 global kbm1 = 19
 
 arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
-0    aam          f32  3D       83886080            0            0            0            0            0            0            0 yes
-1    dx           f32  2D        4194304            0            0            0            0            0            0            0 no
-2    dy           f32  2D        4194304            0            0            0            0            0            0            0 no
-3    u            f32  3D       83886080            0            0            0            0            0            0            0 no
-4    v            f32  3D       83886080            0            0            0            0            0            0            0 no
+0    aam          f32  3D      335544320            0            0            0            0            0            0            0 yes
+1    dx           f32  2D       16777216            0            0            0            0            0            0            0 no
+2    dy           f32  2D       16777216            0            0            0            0            0            0            0 no
+3    u            f32  3D      335544320            0            0            0            0            0            0            0 no
+4    v            f32  3D      335544320            0            0            0            0            0            0            0 no
 
 result: PASS (0 of 5 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
-time_old_ms: median 2.611 avg 2.610 min 2.594
-time_new_ms: median 2.621 avg 2.623 min 2.612
-time_cuda_ms: median 2.025 avg 2.024 min 2.003
-speedup_new_vs_old (median): 0.996
-speedup_new_vs_cuda (median): 0.773
-SUMMARY kernel=ext_aam_ status=PASS mismatched_arrays=0 arrays=5 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=2.611 new_median_ms=2.621 cuda_median_ms=2.025 speedup=0.996 speedup_new_vs_cuda=0.773
+time_old_ms: median 9.846 avg 9.852 min 9.833
+time_new_ms: median 9.821 avg 9.821 min 9.796
+time_cuda_ms: median 7.702 avg 7.702 min 7.694
+speedup_new_vs_old (median): 1.003
+speedup_new_vs_cuda (median): 0.784
+SUMMARY kernel=ext_aam_ status=PASS mismatched_arrays=0 arrays=5 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=9.846 new_median_ms=9.821 cuda_median_ms=7.702 speedup=1.003 speedup_new_vs_cuda=0.784

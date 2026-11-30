@@ -1,52 +1,52 @@
 ext_advq_ differential benchmark
-timestamp_utc: 2026-11-09T12:00:08Z
+timestamp_utc: 2026-11-20T08:42:02Z
 target: gpu_v100
-size: 2048x2048x20
+size: 4096x4096x20
 samples: 20
-cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
-gpu_model: Tesla V100S-PCIE-32GB
+cpu_model: Intel(R) Xeon(R) Gold 5118 CPU @ 2.30GHz
+gpu_model: Tesla V100-PCIE-16GB
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_advq/results/diff_gpu_v100/raw/20261109T120008Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_advq/results/diff_gpu_v100/raw/20261120T084202Z.log
 ----------------------------------------------------------------
 kernel: ext_advq_
 target: gpu_v100
-gpu: Tesla V100S-PCIE-32GB (sm_70, device 0)
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
 prefetch: yes
-size: im=2048 jm=2048 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
 compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
 global dti2 = 1.32153535
-global im = 2048
-global imm1 = 2047
-global jm = 2048
-global jmm1 = 2047
+global im = 4096
+global imm1 = 4095
+global jm = 4096
+global jmm1 = 4095
 global kbm1 = 19
 
 arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
-0    qb           f32  3D       83886080            0            0            0            0            0            0            0 no
-1    q            f32  3D       83886080            0            0            0            0            0            0            0 no
-2    qf           f32  3D       83886080            0            0            0            0            0            0            0 yes
-3    xflux        f32  3D       83886080            0            0            0            0            0            0            0 yes
-4    yflux        f32  3D       83886080            0            0            0            0            0            0            0 yes
-5    dt           f32  3D       83886080            0            0            0            0            0            0            0 no
-6    u            f32  3D       83886080            0            0            0            0            0            0            0 no
-7    v            f32  3D       83886080            0            0            0            0            0            0            0 no
-8    aam          f32  3D       83886080            0            0            0            0            0            0            0 no
-9    h            f32  3D       83886080            0            0            0            0            0            0            0 no
-10   dum          f32  2D        4194304            0            0            0            0            0            0            0 no
-11   dx           f32  3D       83886080            0            0            0            0            0            0            0 no
-12   dvm          f32  2D        4194304            0            0            0            0            0            0            0 no
-13   dy           f32  3D       83886080            0            0            0            0            0            0            0 no
-14   w            f32  3D       83886080            0            0            0            0            0            0            0 no
-15   dz           f32  3D       83886080            0            0            0            0            0            0            0 no
-16   art          f32  2D        4194304            0            0            0            0            0            0            0 no
-17   etb          f32  2D        4194304            0            0            0            0            0            0            0 no
-18   etf          f32  2D        4194304            0            0            0            0            0            0            0 no
+0    qb           f32  3D      335544320            0            0            0            0            0            0            0 no
+1    q            f32  3D      335544320            0            0            0            0            0            0            0 no
+2    qf           f32  3D      335544320            0            0            0            0            0            0            0 yes
+3    xflux        f32  3D      335544320            0            0            0            0            0            0            0 yes
+4    yflux        f32  3D      335544320            0            0            0            0            0            0            0 yes
+5    dt           f32  3D      335544320            0            0            0            0            0            0            0 no
+6    u            f32  3D      335544320            0            0            0            0            0            0            0 no
+7    v            f32  3D      335544320            0            0            0            0            0            0            0 no
+8    aam          f32  3D      335544320            0            0            0            0            0            0            0 no
+9    h            f32  3D      335544320            0            0            0            0            0            0            0 no
+10   dum          f32  2D       16777216            0            0            0            0            0            0            0 no
+11   dx           f32  3D      335544320            0            0            0            0            0            0            0 no
+12   dvm          f32  2D       16777216            0            0            0            0            0            0            0 no
+13   dy           f32  3D      335544320            0            0            0            0            0            0            0 no
+14   w            f32  3D      335544320            0            0            0            0            0            0            0 no
+15   dz           f32  3D      335544320            0            0            0            0            0            0            0 no
+16   art          f32  2D       16777216            0            0            0            0            0            0            0 no
+17   etb          f32  2D       16777216            0            0            0            0            0            0            0 no
+18   etf          f32  2D       16777216            0            0            0            0            0            0            0 no
 
 result: PASS (0 of 19 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
-time_old_ms: median 10.189 avg 10.192 min 10.116
-time_new_ms: median 9.459 avg 9.459 min 9.430
-time_cuda_ms: median 10.442 avg 10.443 min 10.418
-speedup_new_vs_old (median): 1.077
-speedup_new_vs_cuda (median): 1.104
-SUMMARY kernel=ext_advq_ status=PASS mismatched_arrays=0 arrays=19 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=10.189 new_median_ms=9.459 cuda_median_ms=10.442 speedup=1.077 speedup_new_vs_cuda=1.104
+time_old_ms: median 3497.359 avg 3487.998 min 3439.282
+time_new_ms: median 3462.900 avg 3459.944 min 3432.440
+time_cuda_ms: median 3503.911 avg 3496.995 min 3445.499
+speedup_new_vs_old (median): 1.010
+speedup_new_vs_cuda (median): 1.012
+SUMMARY kernel=ext_advq_ status=PASS mismatched_arrays=0 arrays=19 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=3497.359 new_median_ms=3462.900 cuda_median_ms=3503.911 speedup=1.010 speedup_new_vs_cuda=1.012
