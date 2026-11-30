@@ -69,7 +69,6 @@ PIPELINE_PASSES=(
 	"reconcile-unrealized-casts"
 	"canonicalize"
 	"cse"
-	"loop-invariant-code-motion"
   "convert-math-to-llvm"
   "convert-arith-to-llvm"
   "finalize-memref-to-llvm"
@@ -80,7 +79,6 @@ PIPELINE_PASSES=(
   "reconcile-unrealized-casts"
 	"canonicalize"
 	"cse"
-	"loop-invariant-code-motion"
 )
 
 MLIR_OPT_FLAGS=(
