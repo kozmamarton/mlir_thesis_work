@@ -6,8 +6,8 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
 LLVM_ROOT_DIR="$PROJECT_ROOT/externals/llvm-project"
 MLIR_OPT="$LLVM_ROOT_DIR/build/bin/mlir-opt"
 TUTORIAL_OPT="$PROJECT_ROOT/build/tools/tutorial-opt"
-# The main pipeline also runs on tutorial-opt (it registers all upstream passes)
-# because it interleaves custom passes with upstream ones.
+# The pipeline runs on tutorial-opt (it registers all upstream passes) because
+# it interleaves custom passes with upstream ones.
 MAIN_OPT="$TUTORIAL_OPT"
 OUTPUT_DIR="${OUTPUT_DIR:-$PROJECT_ROOT/src/loop_fusion/pom2k/}"
 BUILTIN_INPUT_BASE_DIR="$PROJECT_ROOT/src/pom2k_generated_affine_loops/mlir"
@@ -20,8 +20,14 @@ COMMON_FLAGS=(
  "--debug-only=affine-parallelize,scf-parallel-loop-fusion"
 )
 
+# Custom module-level passes, run after PRE_FUNC_MODULE_PASSES and before the
+# func.func passes.
 CUSTOM_PASSES=(
   "reinterpret-flat-array-access" # custom pass to reinterpret 1D arrays as multi-dimensional for better affine analysis
+  # Upstream: hoists the reinterpret_cast views (placed inside outer loops by
+  # the pass above) out of the loops, and cse merges identical ones, so sibling
+  # loops share one view and fused nests stay perfect.
+  "func.func(affine-loop-invariant-code-motion,canonicalize,cse)"
   "func.func(affine-loop-fusion-non-conservative{fuse-producer-consumer=true fuse-war-waw=true fuse-across-intervening-ops=true equate-reloads=true fuse-symbolic-bounds=true require-perfect-nests=true})" # custom pass fusing independent sibling affine loops (func.func-anchored)
 )
 
@@ -38,7 +44,6 @@ fi
 # Function-level passes.
 FUNC_PASSES=(
   #"affine-raise-from-memref"
-  "loop-invariant-code-motion"
   "affine-loop-invariant-code-motion"
   "affine-loop-fusion"
   "mem2reg"
@@ -239,36 +244,26 @@ build_func_passes_with_inbetween() {
   join_by ',' "${result[@]}"
 }
 
+# Pipeline: pre-func module passes, then the custom passes, then the
+# func.func passes (each followed by the in-between passes), then the post-func
+# module passes. Everything runs in one tutorial-opt invocation.
 build_pipeline() {
   local -n _pre_mod="$1"
   local -n _post_mod="$2"
   local parts=()
 
   (( ${#_pre_mod[@]} )) && parts+=("$(join_by ',' "${_pre_mod[@]}")")
+  (( ${#CUSTOM_PASSES[@]} )) && parts+=("$(join_by ',' "${CUSTOM_PASSES[@]}")")
   parts+=("func.func($(build_func_passes_with_inbetween "$3" "$4"))")
   (( ${#_post_mod[@]} )) && parts+=("$(join_by ',' "${_post_mod[@]}")")
 
   printf 'builtin.module(%s)' "$(join_by ',' "${parts[@]}")"
 }
 
-build_custom_pipeline() {
-  (( ${#CUSTOM_PASSES[@]} )) || return 1
-  printf 'builtin.module(%s)' "$(join_by ',' "${CUSTOM_PASSES[@]}")"
-}
-
 run_pipeline() {
   local input_file="$1"
   local output_file="$2"
   local main_pipeline="$3"
-  local custom_pipeline="${4-}"
-
-  if [[ -n "$custom_pipeline" ]]; then
-    printf 'Running command:\n  %s -pass-pipeline="%s" < %s | %s %s -pass-pipeline="%s" > %s\n' \
-      "$TUTORIAL_OPT" "$custom_pipeline" "$input_file" "$MAIN_OPT" "${COMMON_FLAGS[*]}" "$main_pipeline" "$output_file"
-    "$TUTORIAL_OPT" -pass-pipeline="$custom_pipeline" < "$input_file" |
-      "$MAIN_OPT" "${COMMON_FLAGS[@]}" -pass-pipeline="$main_pipeline" > "$output_file"
-    return
-  fi
 
   printf 'Running command:\n  %s %s -pass-pipeline="%s" < %s > %s\n' \
     "$MAIN_OPT" "${COMMON_FLAGS[*]}" "$main_pipeline" "$input_file" "$output_file"
@@ -283,7 +278,7 @@ run_builtin_case() {
 
   pipeline="$(build_pipeline PRE_FUNC_MODULE_PASSES POST_FUNC_MODULE_PASSES FUNC_PASSES INBETWEEN_FUNC_PASSES)"
   echo "Generating ${input_name}"
-  run_pipeline "$input_file" "$output_file" "$pipeline" "$(build_custom_pipeline || true)"
+  run_pipeline "$input_file" "$output_file" "$pipeline"
 }
 
 run_explicit_file() {
@@ -296,7 +291,7 @@ run_explicit_file() {
   output_file="$OUTPUT_DIR/${input_name}.mlir"
   pipeline="$(build_pipeline PRE_FUNC_MODULE_PASSES POST_FUNC_MODULE_PASSES FUNC_PASSES INBETWEEN_FUNC_PASSES)"
   echo "Generating ${input_name}"
-  run_pipeline "$input_file" "$output_file" "$pipeline" "$(build_custom_pipeline || true)"
+  run_pipeline "$input_file" "$output_file" "$pipeline"
 }
 
 for case_name in "${builtin_cases_to_process[@]}"; do
