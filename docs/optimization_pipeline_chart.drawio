@@ -22,29 +22,29 @@
         <mxCell id="v1" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=light-dark(#ADF0C7,#ADF0C7);strokeColor=light-dark(#067429,#067429);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="Input" vertex="1">
           <mxGeometry height="88" width="118" x="62" y="71" as="geometry" />
         </mxCell>
-        <mxCell id="v2" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFC6C6,#FFC6C6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="reinterpret-flat-&lt;br&gt;array-access" vertex="1">
-          <mxGeometry height="88" width="142" x="244" y="71" as="geometry" />
+        <mxCell id="v2" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFF6B6,#FFF6B6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="inline" vertex="1">
+          <mxGeometry height="88" width="118" x="239" y="71" as="geometry" />
         </mxCell>
-        <mxCell id="v3" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFC6C6,#FFC6C6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="affine-loop-fusion-&lt;br&gt;non-conservative*" vertex="1">
-          <mxGeometry height="88" width="160" x="450" y="71" as="geometry" />
+        <mxCell id="v3" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFF6B6,#FFF6B6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="canonicalize" vertex="1">
+          <mxGeometry height="88" width="118" x="416" y="71" as="geometry" />
         </mxCell>
-        <mxCell id="v4" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFF6B6,#FFF6B6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="inline" vertex="1">
-          <mxGeometry height="88" width="118" x="675" y="71" as="geometry" />
+        <mxCell id="v4" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFC6C6,#FFC6C6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="reinterpret-flat-&lt;br&gt;array-access" vertex="1">
+          <mxGeometry height="88" width="142" x="593" y="71" as="geometry" />
         </mxCell>
-        <mxCell id="v5" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFF6B6,#FFF6B6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="canonicalize" vertex="1">
-          <mxGeometry height="88" width="118" x="857" y="71" as="geometry" />
+        <mxCell id="v5" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFF6B6,#FFF6B6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="affine-loop-invariant-&lt;br&gt;code-motion" vertex="1">
+          <mxGeometry height="88" width="180" x="795" y="71" as="geometry" />
         </mxCell>
-        <mxCell id="v6" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFF6B6,#FFF6B6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="loop-invariant-&lt;br&gt;code-motion" vertex="1">
-          <mxGeometry height="88" width="136" x="62" y="240" as="geometry" />
+        <mxCell id="v6" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;size=0.16;fixedSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#DEDAFF,#DEDAFF);strokeColor=light-dark(#305BAB,#305BAB);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="canonicalize +&lt;br&gt;cse" vertex="1">
+          <mxGeometry height="72" width="126" x="62" y="248" as="geometry" />
         </mxCell>
-        <mxCell id="v7" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;size=0.16;fixedSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#DEDAFF,#DEDAFF);strokeColor=light-dark(#305BAB,#305BAB);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="canonicalize +&lt;br&gt;cse" vertex="1">
-          <mxGeometry height="72" width="126" x="246" y="248" as="geometry" />
+        <mxCell id="v7" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFC6C6,#FFC6C6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="affine-loop-fusion-&lt;br&gt;non-conservative*" vertex="1">
+          <mxGeometry height="88" width="160" x="230" y="240" as="geometry" />
         </mxCell>
         <mxCell id="v8" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFF6B6,#FFF6B6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="affine-loop-invariant-&lt;br&gt;code-motion" vertex="1">
-          <mxGeometry height="88" width="180" x="420" y="240" as="geometry" />
+          <mxGeometry height="88" width="180" x="432" y="240" as="geometry" />
         </mxCell>
         <mxCell id="v9" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;size=0.16;fixedSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#DEDAFF,#DEDAFF);strokeColor=light-dark(#305BAB,#305BAB);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="canonicalize +&lt;br&gt;cse" vertex="1">
-          <mxGeometry height="72" width="126" x="647" y="248" as="geometry" />
+          <mxGeometry height="72" width="126" x="654" y="248" as="geometry" />
         </mxCell>
         <mxCell id="v10" parent="1" style="rounded=1;arcSize=7;absoluteArcSize=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFF6B6,#FFF6B6);strokeColor=light-dark(#AF7E02,#AF7E02);strokeWidth=1.5;fontStyle=1;fontSize=13;fontFamily=Georgia;fontColor=light-dark(#000000,#000000);" value="affine-loop-fusion" vertex="1">
           <mxGeometry height="88" width="154" x="821" y="240" as="geometry" />
