@@ -1,9 +1,9 @@
 ext_dens_ differential benchmark
-timestamp_utc: 2026-11-30T20:38:16Z
+timestamp_utc: 2026-11-30T20:47:04Z
 target: cpu_parallel
-size: 4096x4096x20
+size: 1024x1024x20
 samples: 20
 cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: BUILD_FAIL
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_dens/results/diff_cpu_parallel/raw/20261130T203816Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_dens/results/diff_cpu_parallel/raw/20261130T204704Z.log
 ----------------------------------------------------------------

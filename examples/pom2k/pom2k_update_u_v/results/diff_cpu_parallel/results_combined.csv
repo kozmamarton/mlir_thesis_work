@@ -1,2 +1,2 @@
 timestamp,kernel,target,size,samples,cpu_model,status,mismatched_arrays,old_median_ms,new_median_ms,speedup,raw_output_file
-"2026-11-30T20:36:09Z","ext_update_u_v_","cpu_parallel","4096x4096x20","20","Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz","PASS","0","180.507","197.928","0.912","/home/mkozma/mlir_onlab/examples/pom2k/pom2k_update_u_v/results/diff_cpu_parallel/raw/20261130T203609Z.log"
+"2026-11-30T20:46:46Z","ext_update_u_v_","cpu_parallel","1024x1024x20","20","Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz","PASS","0","18.853","19.281","0.978","/home/mkozma/mlir_onlab/examples/pom2k/pom2k_update_u_v/results/diff_cpu_parallel/raw/20261130T204646Z.log"

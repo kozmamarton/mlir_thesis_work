@@ -1,58 +1,58 @@
 ext_vaf_ differential benchmark
-timestamp_utc: 2026-11-30T20:38:12Z
+timestamp_utc: 2026-11-30T20:47:03Z
 target: cpu_parallel
-size: 4096x4096x20
+size: 1024x1024x20
 samples: 20
 cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_vaf/results/diff_cpu_parallel/raw/20261130T203812Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_vaf/results/diff_cpu_parallel/raw/20261130T204703Z.log
 ----------------------------------------------------------------
 kernel: ext_vaf_
 target: cpu_parallel
-size: im=4096 jm=4096 kb=20
+size: im=1024 jm=1024 kb=20
 samples: 20
 threads: 64
 global alpha = 1.25256276
 global dte = 1.15305448
 global grav = 0.580879629
-global im = 4096
-global imm1 = 4095
-global jm = 4096
+global im = 1024
+global imm1 = 1023
+global jm = 1024
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    vaf          f32  2D       16777216            0            0            0 yes
-1    ady2d        f32  2D       16777216            0            0            0 no
-2    advva        f32  2D       16777216            0            0            0 no
-3    arv          f32  2D       16777216            0            0            0 no
-4    cor          f32  2D       16777216            0            0            0 no
-5    d            f32  2D       16777216            0            0            0 no
-6    ua           f32  3D      335544320            0            0            0 no
-7    dx           f32  2D       16777216            0            0            0 no
-8    el           f32  2D       16777216            0            0            0 no
-9    elb          f32  2D       16777216            0            0            0 no
-10   elf          f32  2D       16777216            0            0            0 no
-11   e_atmos      f32  2D       16777216            0            0            0 no
-12   dry2d        f32  2D       16777216            0            0            0 no
-13   wvsurf       f32  2D       16777216            0            0            0 no
-14   wvbot        f32  2D       16777216            0            0            0 no
-15   h            f32  2D       16777216            0            0            0 no
-16   vab          f32  2D       16777216            0            0            0 no
+0    vaf          f32  2D        1048576            0            0            0 yes
+1    ady2d        f32  2D        1048576            0            0            0 no
+2    advva        f32  2D        1048576            0            0            0 no
+3    arv          f32  2D        1048576            0            0            0 no
+4    cor          f32  2D        1048576            0            0            0 no
+5    d            f32  2D        1048576            0            0            0 no
+6    ua           f32  3D       20971520            0            0            0 no
+7    dx           f32  2D        1048576            0            0            0 no
+8    el           f32  2D        1048576            0            0            0 no
+9    elb          f32  2D        1048576            0            0            0 no
+10   elf          f32  2D        1048576            0            0            0 no
+11   e_atmos      f32  2D        1048576            0            0            0 no
+12   dry2d        f32  2D        1048576            0            0            0 no
+13   wvsurf       f32  2D        1048576            0            0            0 no
+14   wvbot        f32  2D        1048576            0            0            0 no
+15   h            f32  2D        1048576            0            0            0 no
+16   vab          f32  2D        1048576            0            0            0 no
 
 result: PASS (0 of 17 arrays differ)
-SAMPLES_MS variant=old 24.910353 24.422995 24.887567 24.768301 24.348606 24.750943 24.719926 25.612555 25.468732 24.376385 25.148145 26.089714 26.040055 25.831519 25.757814 25.431884 32.789721 26.078288 46.231454 17.304907
-SAMPLES_MS variant=new 24.003854 23.502920 26.860587 48.829646 23.631854 23.384251 23.713704 23.809809 23.824935 23.267405 22.913351 24.257609 24.930677 24.933638 24.833788 24.924393 22.818304 25.727563 16.946564 16.745686
-time_old_ms: median 25.290 avg 26.248 min 17.305
-time_new_ms: median 23.817 avg 24.693 min 16.746
-speedup_new_vs_old (median): 1.062
-SUMMARY kernel=ext_vaf_ status=PASS mismatched_arrays=0 arrays=17 old_median_ms=25.290 new_median_ms=23.817 speedup=1.062
+SAMPLES_MS variant=old 1.368892 1.429462 1.315082 1.424396 1.319666 1.445130 1.330961 1.453878 2.985919 1.407117 1.379088 1.395710 1.409697 1.426124 1.435312 1.382235 1.340927 0.955464 0.836809 0.922178
+SAMPLES_MS variant=new 1.270481 1.221512 1.289905 1.214401 1.305207 1.199071 1.291681 1.208674 1.262053 1.246810 1.293047 1.247585 1.274087 1.299146 1.333866 1.246632 1.295613 0.804954 1.010121 0.900958
+time_old_ms: median 1.389 avg 1.398 min 0.837
+time_new_ms: median 1.255 avg 1.211 min 0.805
+speedup_new_vs_old (median): 1.107
+SUMMARY kernel=ext_vaf_ status=PASS mismatched_arrays=0 arrays=17 old_median_ms=1.389 new_median_ms=1.255 speedup=1.107
 ----------------------------------------------------------------
 Timing statistics (ms)
 variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
-old        20     524.970     26.248      5.362   20.43     23.739     28.758     17.305     24.743     25.290     25.884     46.231    3
-new        20     493.861     24.693      6.189   25.06     21.796     27.590     16.746     23.355     23.817     24.926     48.830    3
+old        20      27.964      1.398      0.416   29.76      1.203      1.593      0.837      1.328      1.389      1.427      2.986    4
+new        20      24.216      1.211      0.140   11.59      1.145      1.276      0.805      1.213      1.255      1.292      1.334    3
 
 comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
-new_vs_old       1.062    1.014     1.088      1.063      1.555
+new_vs_old       1.107    1.059     1.149      1.155      0.187
 
 Notes: total = sum of all samples; std = sample standard deviation (n-1);
 cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;

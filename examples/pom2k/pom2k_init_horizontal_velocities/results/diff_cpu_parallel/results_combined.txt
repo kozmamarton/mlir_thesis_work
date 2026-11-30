@@ -1,40 +1,40 @@
 ext_init_horizontal_velocities_ differential benchmark
-timestamp_utc: 2026-11-30T20:35:28Z
+timestamp_utc: 2026-11-30T20:46:39Z
 target: cpu_parallel
-size: 4096x4096x20
+size: 1024x1024x20
 samples: 20
 cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_init_horizontal_velocities/results/diff_cpu_parallel/raw/20261130T203528Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_init_horizontal_velocities/results/diff_cpu_parallel/raw/20261130T204639Z.log
 ----------------------------------------------------------------
 kernel: ext_init_horizontal_velocities_
 target: cpu_parallel
-size: im=4096 jm=4096 kb=20
+size: im=1024 jm=1024 kb=20
 samples: 20
 threads: 64
-global im = 4096
-global jm = 4096
+global im = 1024
+global jm = 1024
 global kb = 20
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    uf           f32  3D      335544320            0            0            0 yes
-1    vf           f32  3D      335544320            0            0            0 yes
+0    uf           f32  3D       20971520            0            0            0 yes
+1    vf           f32  3D       20971520            0            0            0 yes
 
 result: PASS (0 of 2 arrays differ)
-SAMPLES_MS variant=old 85.387662 64.009649 57.249394 56.687189 56.956752 66.320619 56.534736 56.719433 56.514887 56.748755 56.531906 56.577140 56.759518 56.374538 56.730559 56.793403 77.996364 56.729888 56.903140 57.314830
-SAMPLES_MS variant=new 58.048857 57.550427 61.965659 120.886611 59.370675 59.382288 60.567199 59.417783 59.663601 59.002939 59.298947 59.272838 60.137226 59.545027 59.233637 60.083085 60.864978 60.046567 59.394149 60.593974
-time_old_ms: median 56.754 avg 60.092 min 56.375
-time_new_ms: median 59.481 avg 62.716 min 57.550
-speedup_new_vs_old (median): 0.954
-SUMMARY kernel=ext_init_horizontal_velocities_ status=PASS mismatched_arrays=0 arrays=2 old_median_ms=56.754 new_median_ms=59.481 speedup=0.954
+SAMPLES_MS variant=old 5.953818 5.965433 5.926822 5.965125 5.961775 5.955273 5.933824 5.950851 5.953288 5.961516 6.009409 6.319106 5.986646 5.963658 5.996085 6.010017 6.063849 6.105962 6.015797 6.109750
+SAMPLES_MS variant=new 6.140511 6.177908 6.146373 10.329483 6.158808 6.174107 6.163475 6.176334 6.147777 6.158831 6.146236 6.151827 6.173235 6.132172 6.159540 6.158159 6.263682 6.300045 6.225284 6.217257
+time_old_ms: median 5.965 avg 6.005 min 5.927
+time_new_ms: median 6.162 avg 6.385 min 6.132
+speedup_new_vs_old (median): 0.968
+SUMMARY kernel=ext_init_horizontal_velocities_ status=PASS mismatched_arrays=0 arrays=2 old_median_ms=5.965 new_median_ms=6.162 speedup=0.968
 ----------------------------------------------------------------
 Timing statistics (ms)
 variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
-old        20    1201.840     60.092      7.925   13.19     56.383     63.801     56.375     56.660     56.754     57.266     85.388    4
-new        20    1254.326     62.716     13.725   21.88     56.293     69.140     57.550     59.292     59.481     60.245    120.887    3
+old        20     120.108      6.005      0.090    1.50      5.963      6.048      5.927      5.955      5.965      6.011      6.319    3
+new        20     127.701      6.385      0.929   14.56      5.950      6.820      6.132      6.151      6.162      6.188     10.329    3
 
 comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
-new_vs_old       0.954    0.944     0.960      0.958     -2.624
+new_vs_old       0.968    0.965     0.976      0.941     -0.380
 
 Notes: total = sum of all samples; std = sample standard deviation (n-1);
 cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;

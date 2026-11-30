@@ -1,2 +1,2 @@
 kernel,target,size,status,comparison,faster,baseline,speedup_median,speedup_median_ci95_low,speedup_median_ci95_high,speedup_mean,mean_diff_ms
-ext_bcond_3_,cpu_parallel,4096x4096x20,PASS,new_vs_old,new,old,0.999385135,0.902580156,1.09498156,0.961237748,-4.17375515
+ext_bcond_3_,cpu_parallel,1024x1024x20,PASS,new_vs_old,new,old,1.00241159,0.99277294,1.01089543,1.10044844,0.9760065

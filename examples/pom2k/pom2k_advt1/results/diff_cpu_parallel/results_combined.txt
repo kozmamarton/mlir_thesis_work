@@ -1,65 +1,65 @@
 ext_advt1_ differential benchmark
-timestamp_utc: 2026-11-30T20:37:04Z
+timestamp_utc: 2026-11-30T20:46:54Z
 target: cpu_parallel
-size: 4096x4096x20
+size: 1024x1024x20
 samples: 20
 cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_advt1/results/diff_cpu_parallel/raw/20261130T203704Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_advt1/results/diff_cpu_parallel/raw/20261130T204654Z.log
 ----------------------------------------------------------------
 kernel: ext_advt1_
 target: cpu_parallel
-size: im=4096 jm=4096 kb=20
+size: im=1024 jm=1024 kb=20
 samples: 20
 threads: 64
 global dti2 = 1.32153535
-global im = 4096
-global imm1 = 4095
-global jm = 4096
-global jmm1 = 4095
+global im = 1024
+global imm1 = 1023
+global jm = 1024
+global jmm1 = 1023
 global kb = 20
 global kbm1 = 19
 global kbm2 = 18
 global tprni = 1.18565023
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    fb           f32  3D      335544320            0            0            0 yes
-1    f            f32  3D      335544320            0            0            0 yes
-2    fclim        f32  3D      335544320            0            0            0 no
-3    ff           f32  3D      335544320            0            0            0 yes
-4    xflux        f32  3D      335544320            0            0            0 yes
-5    yflux        f32  3D      335544320            0            0            0 yes
-6    zflux        f32  3D      335544320            0            0            0 yes
-7    u            f32  3D      335544320            0            0            0 no
-8    v            f32  3D      335544320            0            0            0 no
-9    dt           f32  3D      335544320            0            0            0 no
-10   aam          f32  3D      335544320            0            0            0 no
-11   dum          f32  2D       16777216            0            0            0 no
-12   dvm          f32  2D       16777216            0            0            0 no
-13   dx           f32  3D      335544320            0            0            0 no
-14   dy           f32  3D      335544320            0            0            0 no
-15   dz           f32  3D      335544320            0            0            0 no
-16   h            f32  3D      335544320            0            0            0 no
-17   w            f32  3D      335544320            0            0            0 no
-18   art          f32  2D       16777216            0            0            0 no
-19   etb          f32  2D       16777216            0            0            0 no
-20   etf          f32  2D       16777216            0            0            0 no
+0    fb           f32  3D       20971520            0            0            0 yes
+1    f            f32  3D       20971520            0            0            0 yes
+2    fclim        f32  3D       20971520            0            0            0 no
+3    ff           f32  3D       20971520            0            0            0 yes
+4    xflux        f32  3D       20971520            0            0            0 yes
+5    yflux        f32  3D       20971520            0            0            0 yes
+6    zflux        f32  3D       20971520            0            0            0 yes
+7    u            f32  3D       20971520            0            0            0 no
+8    v            f32  3D       20971520            0            0            0 no
+9    dt           f32  3D       20971520            0            0            0 no
+10   aam          f32  3D       20971520            0            0            0 no
+11   dum          f32  2D        1048576            0            0            0 no
+12   dvm          f32  2D        1048576            0            0            0 no
+13   dx           f32  3D       20971520            0            0            0 no
+14   dy           f32  3D       20971520            0            0            0 no
+15   dz           f32  3D       20971520            0            0            0 no
+16   h            f32  3D       20971520            0            0            0 no
+17   w            f32  3D       20971520            0            0            0 no
+18   art          f32  2D        1048576            0            0            0 no
+19   etb          f32  2D        1048576            0            0            0 no
+20   etf          f32  2D        1048576            0            0            0 no
 
 result: PASS (0 of 21 arrays differ)
-SAMPLES_MS variant=old 717.246709 829.686827 714.191975 736.918667 723.613317 818.494887 801.402630 741.862868 725.821114 744.608164 717.765445 743.704129 729.322362 768.224400 722.048217 876.553744 754.375588 704.642358 701.850469 724.716074
-SAMPLES_MS variant=new 670.451219 729.602124 673.435132 668.095546 670.115808 668.169936 1183.611102 1012.617206 719.418975 917.196521 1075.353941 1449.783807 862.442062 1293.393245 689.081762 1001.688898 685.872977 684.117984 664.485851 687.751274
-time_old_ms: median 733.121 avg 749.852 min 701.850
-time_new_ms: median 704.250 avg 850.334 min 664.486
-speedup_new_vs_old (median): 1.041
-SUMMARY kernel=ext_advt1_ status=PASS mismatched_arrays=0 arrays=21 old_median_ms=733.121 new_median_ms=704.250 speedup=1.041
+SAMPLES_MS variant=old 64.727856 64.822952 74.695489 68.386467 68.352014 133.746957 65.300732 67.058462 67.491162 58.874922 100.348678 64.044808 49.593774 67.141052 68.137205 73.447290 116.324493 67.866672 72.298470 51.690451
+SAMPLES_MS variant=new 63.287377 63.605409 66.976069 66.767201 70.408645 69.764938 63.752663 63.686760 65.573008 90.339126 53.778401 107.537967 67.950914 59.644134 67.600361 69.678904 69.420367 65.523711 61.053005 44.241054
+time_old_ms: median 67.679 avg 73.217 min 49.594
+time_new_ms: median 66.170 avg 67.530 min 44.241
+speedup_new_vs_old (median): 1.023
+SUMMARY kernel=ext_advt1_ status=PASS mismatched_arrays=0 arrays=21 old_median_ms=67.679 new_median_ms=66.170 speedup=1.023
 ----------------------------------------------------------------
 Timing statistics (ms)
 variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
-old        20   14997.050    749.852     46.598    6.21    728.044    771.661    701.850    720.978    733.121    757.838    876.554    3
-new        20   17006.685    850.334    241.389   28.39    737.361    963.308    664.486    672.689    704.250   1004.421   1449.784    0
+old        20    1464.350     73.217     20.503   28.00     63.622     82.813     49.594     64.799     67.679     72.586    133.747    5
+new        20    1350.590     67.530     12.669   18.76     61.600     73.459     44.241     63.526     66.170     69.485    107.538    4
 
 comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
-new_vs_old       1.041    0.758     1.092      0.882   -100.482
+new_vs_old       1.023    0.972     1.078      1.084      5.688
 
 Notes: total = sum of all samples; std = sample standard deviation (n-1);
 cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;

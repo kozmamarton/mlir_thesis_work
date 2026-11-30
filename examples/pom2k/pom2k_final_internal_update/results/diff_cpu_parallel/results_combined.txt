@@ -1,50 +1,50 @@
 ext_final_internal_update_ differential benchmark
-timestamp_utc: 2026-11-30T20:33:46Z
+timestamp_utc: 2026-11-30T20:46:21Z
 target: cpu_parallel
-size: 4096x4096x20
+size: 1024x1024x20
 samples: 20
 cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_final_internal_update/results/diff_cpu_parallel/raw/20261130T203346Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_final_internal_update/results/diff_cpu_parallel/raw/20261130T204621Z.log
 ----------------------------------------------------------------
 kernel: ext_final_internal_update_
 target: cpu_parallel
-size: im=4096 jm=4096 kb=20
+size: im=1024 jm=1024 kb=20
 samples: 20
 threads: 64
-global im = 4096
-global jm = 4096
+global im = 1024
+global jm = 1024
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    egb          f32  2D       16777216            0            0            0 yes
-1    egf          f32  2D       16777216            0            0            0 no
-2    etb          f32  2D       16777216            0            0            0 yes
-3    et           f32  2D       16777216            0            0            0 yes
-4    etf          f32  2D       16777216            0            0            0 no
-5    dt           f32  2D       16777216            0            0            0 yes
-6    h            f32  2D       16777216            0            0            0 no
-7    utb          f32  2D       16777216            0            0            0 yes
-8    utf          f32  2D       16777216            0            0            0 no
-9    vtb          f32  2D       16777216            0            0            0 yes
-10   vtf          f32  2D       16777216            0            0            0 no
-11   vfluxb       f32  2D       16777216            0            0            0 yes
-12   vfluxf       f32  2D       16777216            0            0            0 no
+0    egb          f32  2D        1048576            0            0            0 yes
+1    egf          f32  2D        1048576            0            0            0 no
+2    etb          f32  2D        1048576            0            0            0 yes
+3    et           f32  2D        1048576            0            0            0 yes
+4    etf          f32  2D        1048576            0            0            0 no
+5    dt           f32  2D        1048576            0            0            0 yes
+6    h            f32  2D        1048576            0            0            0 no
+7    utb          f32  2D        1048576            0            0            0 yes
+8    utf          f32  2D        1048576            0            0            0 no
+9    vtb          f32  2D        1048576            0            0            0 yes
+10   vtf          f32  2D        1048576            0            0            0 no
+11   vfluxb       f32  2D        1048576            0            0            0 yes
+12   vfluxf       f32  2D        1048576            0            0            0 no
 
 result: PASS (0 of 13 arrays differ)
-SAMPLES_MS variant=old 15.295043 15.143574 17.492485 15.535613 15.323765 15.430309 15.551779 15.291305 15.731117 14.970961 15.452064 16.578594 15.843170 15.485326 15.252505 16.825655 16.055190 18.145943 15.649752 18.483685
-SAMPLES_MS variant=new 15.436946 15.688102 19.103274 15.458767 15.482729 15.411352 16.760263 14.840389 18.338743 14.816741 18.096779 18.087092 16.243864 16.076527 14.659030 14.858513 15.359840 14.728364 17.146459 17.101028
-time_old_ms: median 15.544 avg 15.977 min 14.971
-time_new_ms: median 15.585 avg 16.185 min 14.659
-speedup_new_vs_old (median): 0.997
-SUMMARY kernel=ext_final_internal_update_ status=PASS mismatched_arrays=0 arrays=13 old_median_ms=15.544 new_median_ms=15.585 speedup=0.997
+SAMPLES_MS variant=old 1.964801 2.031095 2.081709 2.165289 2.242927 2.315772 1.957376 2.034230 2.131219 2.128839 2.359342 2.203197 2.057111 2.058478 1.934167 2.044821 2.001971 2.026030 1.972082 2.275681
+SAMPLES_MS variant=new 2.134873 1.890386 2.274466 1.838706 2.262187 2.087893 2.147992 2.123461 1.960480 2.197581 2.295953 1.918187 1.897290 2.143707 17.630288 1.951951 1.905055 1.876850 2.197106 2.383175
+time_old_ms: median 2.058 avg 2.099 min 1.934
+time_new_ms: median 2.129 avg 2.856 min 1.839
+speedup_new_vs_old (median): 0.966
+SUMMARY kernel=ext_final_internal_update_ status=PASS mismatched_arrays=0 arrays=13 old_median_ms=2.058 new_median_ms=2.129 speedup=0.966
 ----------------------------------------------------------------
 Timing statistics (ms)
 variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
-old        20     319.538     15.977      1.009    6.32     15.505     16.449     14.971     15.317     15.544     16.186     18.484    3
-new        20     323.695     16.185      1.368    8.45     15.545     16.825     14.659     15.235     15.585     17.112     19.103    0
+old        20      41.986      2.099      0.125    5.94      2.041      2.158      1.934      2.020      2.058      2.175      2.359    0
+new        20      57.118      2.856      3.481  121.90      1.227      4.485      1.839      1.915      2.129      2.214     17.630    1
 
 comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
-new_vs_old       0.997    0.917     1.030      0.987     -0.208
+new_vs_old       0.966    0.933     1.079      0.735     -0.757
 
 Notes: total = sum of all samples; std = sample standard deviation (n-1);
 cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;

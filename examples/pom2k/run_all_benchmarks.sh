@@ -4,16 +4,22 @@
 # For each kernel: regenerates the pipeline output without (old) and with (new)
 # the custom fusion pass into src/loop_fusion/pom2k/compare/{old,new}, regenerates
 # the kernel's harness, then calls <kernel dir>/run_diff_benchmark.sh. Kernels
-# run one at a time to bound memory use. A summary is written to
-# examples/pom2k/results/<target>/. gpu_a100 also runs each kernel's native
+# run one at a time to bound memory use. gpu_a100 also runs each kernel's native
 # CUDA reference (<kernel dir>/cuda_ref.cu) and must run on an A100 node
 # (gpu_v100: the same, built for sm_70, on a V100 node);
 # gpu_amd runs each kernel's native HIP reference (<kernel dir>/hip_ref.hip) on
 # an AMD GPU (ROCm; chip AMDGPU_CHIP, default gfx1101).
 # Compilers and library paths come from benchmark.conf next to this script.
-# Timing statistics (total, mean, standard deviation, confidence intervals,
-# quartiles, significance tests; see lib/bench_stats.py) are appended to the
-# summary and written to stats_<stamp>_{stats,comparisons,samples}.csv.
+#
+# Output (examples/pom2k/results/<target>/, nothing is written per kernel):
+#   summary_<stamp>.txt  run configuration, status overview, timing statistics
+#                        (total, mean, standard deviation, confidence intervals,
+#                        quartiles, ...; see lib/bench_stats.py) per kernel and
+#                        variant, speedups and aggregates over all kernels
+#   summary_<stamp>.csv  one row per kernel with all of these statistics
+#   samples_<stamp>.csv  every timing sample (for plots)
+#   log_<stamp>.log      full log of the run (pipeline, build, harness output)
+#   summary_latest.{txt,csv}, samples_latest.csv  copies of the latest run
 #
 # Usage:
 #   run_all_benchmarks.sh --target cpu_parallel|gpu_a100|gpu_v100|gpu_amd [--size IMxJMxKB]
@@ -39,7 +45,7 @@ KERNELS=""
 SKIP_APPLY=0
 MEMORY=""
 usage() {
-  sed -n '2,26p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,32p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 while (($# > 0)); do
   case "$1" in
@@ -79,12 +85,17 @@ fi
 
 RESULTS_DIR="$SCRIPT_DIR/results/$TARGET"
 STAMP="$(date -u +"%Y%m%dT%H%M%SZ")"
-LOG_DIR="$RESULTS_DIR/logs_$STAMP"
+RUN_LOG="$RESULTS_DIR/log_$STAMP.log"
 SUMMARY_TXT="$RESULTS_DIR/summary_$STAMP.txt"
 SUMMARY_CSV="$RESULTS_DIR/summary_$STAMP.csv"
-mkdir -p "$LOG_DIR" "$COMPARE_DIR/old" "$COMPARE_DIR/new"
+SAMPLES_CSV="$RESULTS_DIR/samples_$STAMP.csv"
+# Per-kernel output, only kept until the summary is written.
+WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/pom2k_run_all_XXXXXX")"
+trap 'rm -rf "$WORK_DIR"' EXIT
+mkdir -p "$RESULTS_DIR" "$COMPARE_DIR/old" "$COMPARE_DIR/new"
+: > "$RUN_LOG"
 
-declare -A status mismatched old_ms new_ms speedup ref_ms speedup_ref kdir
+declare -A status mismatched kdir
 
 if (( ! SKIP_APPLY )); then
   echo "[apply] regenerating compare/old and compare/new for ${#kernel_list[@]} kernels"
@@ -93,12 +104,14 @@ if (( ! SKIP_APPLY )); then
     if [[ ! -f "$input" ]]; then
       status[$k]="NO_INPUT"; continue
     fi
-    if ! DISABLE_CUSTOM_FUSION=1 OUTPUT_DIR="$COMPARE_DIR/old" \
-           "$APPLY_SCRIPT" -f "$input" > "$LOG_DIR/apply_old_$k.log" 2>&1 ||
-       ! OUTPUT_DIR="$COMPARE_DIR/new" \
-           "$APPLY_SCRIPT" -f "$input" > "$LOG_DIR/apply_new_$k.log" 2>&1; then
-      status[$k]="APPLY_FAIL"
-    fi
+    for variant in old new; do
+      echo "================ apply $variant $k ================" >> "$RUN_LOG"
+      env_args=(OUTPUT_DIR="$COMPARE_DIR/$variant")
+      [[ "$variant" == "old" ]] && env_args+=(DISABLE_CUSTOM_FUSION=1)
+      if ! env "${env_args[@]}" "$APPLY_SCRIPT" -f "$input" >> "$RUN_LOG" 2>&1; then
+        status[$k]="APPLY_FAIL"; break
+      fi
+    done
   done
 fi
 
@@ -115,7 +128,8 @@ for k in "${gen_kernels[@]}"; do
   if out="$(python3 "$SCRIPT_DIR/generate_benchmarks.py" --target "$TARGET" "$k" 2>&1)"; then
     kdir[$k]="$PROJECT_ROOT/${out#"$k: "}"
   else
-    echo "$out" | tee "$LOG_DIR/generate_$k.log" >&2
+    { echo "================ generate $k ================"; echo "$out"; } >> "$RUN_LOG"
+    echo "$out" >&2
     status[$k]="GENERATE_FAIL"
   fi
 done
@@ -123,20 +137,18 @@ done
 for k in "${kernel_list[@]}"; do
   [[ -n "${status[$k]-}" ]] && { echo "[$k] skipped: ${status[$k]}"; continue; }
   echo ""
-  echo "================ $k ================"
-  "${kdir[$k]}/run_diff_benchmark.sh" "${RUN_ARGS[@]}" 2>&1 | tee "$LOG_DIR/run_$k.log"
-  line="$(grep '^SUMMARY ' "$LOG_DIR/run_$k.log" | tail -n 1)"
+  echo "================ $k ================" | tee -a "$RUN_LOG"
+  out="$WORK_DIR/$k.out"
+  "${kdir[$k]}/run_diff_benchmark.sh" "${RUN_ARGS[@]}" 2>&1 | tee "$out"
+  cat "$out" >> "$RUN_LOG"
+  line="$(grep '^SUMMARY ' "$out" | tail -n 1)"
   get() { sed -nE "s/.* $1=([^ ]+).*/\1/p" <<< "$line"; }
   status[$k]="$(get status)"; status[$k]="${status[$k]:-ERROR}"
   mismatched[$k]="$(get mismatched_arrays)"
-  old_ms[$k]="$(get old_median_ms)"; new_ms[$k]="$(get new_median_ms)"; speedup[$k]="$(get speedup)"
-  if [[ -n "$REF" ]]; then
-    ref_ms[$k]="$(get "${REF}_median_ms")"; speedup_ref[$k]="$(get "speedup_new_vs_${REF}")"
-  fi
+  [[ "${mismatched[$k]}" == "NA" ]] && mismatched[$k]=""
 done
 
 CPU_MODEL="$(lscpu 2>/dev/null | awk -F: '/Model name:/ {gsub(/^[ \t]+/, "", $2); print $2; exit}')"
-GPU=0; [[ -n "$REF" ]] && GPU=1
 GPU_MODEL=""
 if [[ "$TARGET" == "gpu_a100" || "$TARGET" == "gpu_v100" ]]; then
   GPU_MODEL="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -n 1)"
@@ -146,82 +158,46 @@ elif [[ "$TARGET" == "gpu_amd" ]]; then
     /Marketing Name:/ { name = $2 }
     /Device Type:/ && $2 ~ /GPU/ { gsub(/^[ \t]+|[ \t]+$/, "", name); print name; exit }')"
 fi
-{
-  if (( GPU )); then
-    echo "pom2k differential benchmarks (old = without custom fusion pass, new = with it, $REF = native ${REF^^} reference)"
-  else
-    echo "pom2k differential benchmarks (old = without custom fusion pass, new = with it)"
-  fi
-  echo "generated_at_utc: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-  echo "target: $TARGET"
-  echo "size: $SIZE"
-  echo "samples: $SAMPLES"
-  echo "cpu_model: ${CPU_MODEL:-unknown}"
-  (( GPU )) && echo "gpu_model: $GPU_MODEL"
-  [[ -n "$MEMORY" ]] && echo "memory: $MEMORY"
-  echo "logs: $LOG_DIR"
-  echo ""
-  if (( GPU )); then
-    printf '%-34s %-14s %-10s %12s %12s %12s %8s %13s\n' kernel status mismatched old_median_ms \
-      new_median_ms "${REF}_median_ms" speedup "speedup_vs_$REF"
-    for k in "${kernel_list[@]}"; do
-      printf '%-34s %-14s %-10s %12s %12s %12s %8s %13s\n' "$k" "${status[$k]}" "${mismatched[$k]:--}" \
-        "${old_ms[$k]:--}" "${new_ms[$k]:--}" "${ref_ms[$k]:--}" "${speedup[$k]:--}" \
-        "${speedup_ref[$k]:--}"
-    done
-  else
-    printf '%-34s %-14s %-10s %12s %12s %8s\n' kernel status mismatched old_median_ms new_median_ms speedup
-    for k in "${kernel_list[@]}"; do
-      printf '%-34s %-14s %-10s %12s %12s %8s\n' "$k" "${status[$k]}" "${mismatched[$k]:--}" \
-        "${old_ms[$k]:--}" "${new_ms[$k]:--}" "${speedup[$k]:--}"
-    done
-  fi
-  echo ""
-  for s in PASS FAIL; do
-    n=0; for k in "${kernel_list[@]}"; do [[ "${status[$k]}" == "$s" ]] && n=$((n + 1)); done
-    echo "$s: $n"
-  done
-  n=0; for k in "${kernel_list[@]}"; do [[ "${status[$k]}" != PASS && "${status[$k]}" != FAIL ]] && n=$((n + 1)); done
-  echo "OTHER: $n"
-} > "$SUMMARY_TXT"
-{
-  if (( GPU )); then
-    echo "kernel,target,size,samples,status,mismatched_arrays,old_median_ms,new_median_ms,${REF}_median_ms,speedup,speedup_new_vs_${REF}"
-    for k in "${kernel_list[@]}"; do
-      echo "$k,$TARGET,$SIZE,$SAMPLES,${status[$k]},${mismatched[$k]-},${old_ms[$k]-},${new_ms[$k]-},${ref_ms[$k]-},${speedup[$k]-},${speedup_ref[$k]-}"
-    done
-  else
-    echo "kernel,target,size,samples,status,mismatched_arrays,old_median_ms,new_median_ms,speedup"
-    for k in "${kernel_list[@]}"; do
-      echo "$k,$TARGET,$SIZE,$SAMPLES,${status[$k]},${mismatched[$k]-},${old_ms[$k]-},${new_ms[$k]-},${speedup[$k]-}"
-    done
-  fi
-} > "$SUMMARY_CSV"
-# Timing statistics of the kernels that ran in this call (run_diff_kernel.sh
-# removes a kernel's stats before every run, so stale ones are not picked up).
-STATS_PREFIX="$RESULTS_DIR/stats_$STAMP"
-stats_dirs=()
-for k in "${kernel_list[@]}"; do
-  [[ -n "${kdir[$k]-}" ]] && stats_dirs+=("${kdir[$k]}/results/diff_$TARGET")
-done
-if stats_txt="$(python3 -I "$SCRIPT_DIR/lib/bench_stats.py" summary \
-                  --out-prefix "$STATS_PREFIX" "${stats_dirs[@]}")"; then
-  { echo ""; echo "$stats_txt"; } >> "$SUMMARY_TXT"
-  for f in stats comparisons samples; do
-    cp "${STATS_PREFIX}_$f.csv" "$RESULTS_DIR/stats_latest_$f.csv"
-  done
+CLANGXX_VERSION="$(cd "$PROJECT_ROOT" && source "$SCRIPT_DIR/benchmark.conf" && "$CLANGXX" --version 2>/dev/null | head -n 1)"
+
+header=()
+if [[ -n "$REF" ]]; then
+  header+=("pom2k differential benchmarks (old = without custom fusion pass, new = with it, $REF = native ${REF^^} reference)")
 else
-  echo "computing the timing statistics failed" >&2
+  header+=("pom2k differential benchmarks (old = without custom fusion pass, new = with it)")
+fi
+header+=("generated_at_utc: $(date -u +"%Y-%m-%dT%H:%M:%SZ")" "target: $TARGET" "size: $SIZE"
+         "samples: $SAMPLES" "cpu_model: ${CPU_MODEL:-unknown}")
+[[ -n "$REF" ]] && header+=("gpu_model: ${GPU_MODEL:-unknown}")
+[[ "$TARGET" == "cpu_parallel" ]] && header+=("compiler: ${CLANGXX_VERSION:-unknown}")
+[[ -n "$MEMORY" ]] && header+=("memory: $MEMORY")
+header+=("log: $RUN_LOG")
+header_args=()
+for h in "${header[@]}"; do header_args+=(--header "$h"); done
+
+manifest="$WORK_DIR/manifest.tsv"
+: > "$manifest"
+for k in "${kernel_list[@]}"; do
+  out=""; [[ -f "$WORK_DIR/$k.out" ]] && out="$WORK_DIR/$k.out"
+  printf '%s\t%s\t%s\t%s\n' "$k" "${status[$k]}" "${mismatched[$k]-}" "$out" >> "$manifest"
+done
+if ! python3 -I "$SCRIPT_DIR/lib/bench_stats.py" summary --manifest "$manifest" \
+       --target "$TARGET" "${header_args[@]}" --out-txt "$SUMMARY_TXT" \
+       --out-csv "$SUMMARY_CSV" --out-samples "$SAMPLES_CSV"; then
+  echo "writing the summary failed" >&2
+  exit 1
 fi
 cp "$SUMMARY_TXT" "$RESULTS_DIR/summary_latest.txt"
 cp "$SUMMARY_CSV" "$RESULTS_DIR/summary_latest.csv"
+cp "$SAMPLES_CSV" "$RESULTS_DIR/samples_latest.csv"
 
 echo ""
 cat "$SUMMARY_TXT"
 echo ""
 echo "TXT: $SUMMARY_TXT"
 echo "CSV: $SUMMARY_CSV"
-echo "Statistics CSV: ${STATS_PREFIX}_{stats,comparisons,samples}.csv"
+echo "Samples: $SAMPLES_CSV"
+echo "Log: $RUN_LOG"
 for k in "${kernel_list[@]}"; do
   [[ "${status[$k]}" == "PASS" || "${status[$k]}" == "NO_FUNCTION" ]] || exit 1
 done

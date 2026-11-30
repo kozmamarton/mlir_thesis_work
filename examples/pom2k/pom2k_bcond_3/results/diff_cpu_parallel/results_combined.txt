@@ -1,50 +1,50 @@
 ext_bcond_3_ differential benchmark
-timestamp_utc: 2026-11-30T20:36:32Z
+timestamp_utc: 2026-11-30T20:46:49Z
 target: cpu_parallel
-size: 4096x4096x20
+size: 1024x1024x20
 samples: 20
 cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_bcond_3/results/diff_cpu_parallel/raw/20261130T203632Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_bcond_3/results/diff_cpu_parallel/raw/20261130T204649Z.log
 ----------------------------------------------------------------
 kernel: ext_bcond_3_
 target: cpu_parallel
-size: im=4096 jm=4096 kb=20
+size: im=1024 jm=1024 kb=20
 samples: 20
 threads: 64
 global hmax = 0.510460198
-global im = 4096
-global imm1 = 4095
-global imm2 = 4094
-global jm = 4096
-global jmm1 = 4095
-global jmm2 = 4094
+global im = 1024
+global imm1 = 1023
+global imm2 = 1022
+global jm = 1024
+global jmm1 = 1023
+global jmm2 = 1022
 global kbm1 = 19
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    h            f32  3D      335544320            0            0            0 no
-1    uf           f32  3D      335544320            0            0            0 yes
-2    u            f32  3D      335544320            0            0            0 no
-3    vf           f32  3D      335544320            0            0            0 yes
-4    v            f32  3D      335544320            0            0            0 no
-5    dum          f32  2D       16777216            0            0            0 no
-6    dvm          f32  2D       16777216            0            0            0 no
+0    h            f32  3D       20971520            0            0            0 no
+1    uf           f32  3D       20971520            0            0            0 yes
+2    u            f32  3D       20971520            0            0            0 no
+3    vf           f32  3D       20971520            0            0            0 yes
+4    v            f32  3D       20971520            0            0            0 no
+5    dum          f32  2D        1048576            0            0            0 no
+6    dvm          f32  2D        1048576            0            0            0 no
 
 result: PASS (0 of 7 arrays differ)
-SAMPLES_MS variant=old 102.892836 85.784087 102.034184 109.235870 93.229003 99.520434 112.914588 141.646979 101.395574 104.238983 107.895960 110.928674 101.545585 94.005341 91.926334 116.194709 84.041564 87.754091 113.741586 109.113801
-SAMPLES_MS variant=new 121.200484 144.358548 97.885243 92.889981 113.768799 146.616798 109.102910 105.845301 132.106492 96.103663 89.111383 102.950884 95.989320 123.309856 104.063081 94.060927 99.861188 82.999889 99.188323 102.102216
-time_old_ms: median 102.464 avg 103.502 min 84.042
-time_new_ms: median 102.527 avg 107.676 min 83.000
-speedup_new_vs_old (median): 0.999
-SUMMARY kernel=ext_bcond_3_ status=PASS mismatched_arrays=0 arrays=7 old_median_ms=102.464 new_median_ms=102.527 speedup=0.999
+SAMPLES_MS variant=old 9.744345 9.693700 9.661757 28.364735 9.650651 10.951060 9.649169 9.760891 9.624999 9.769883 9.639852 9.747011 9.602737 9.744979 9.639742 9.748123 9.665084 9.697424 9.669009 9.824819
+SAMPLES_MS variant=new 9.776016 9.593812 9.787389 9.607247 9.793590 9.573911 9.911568 9.645951 9.672618 9.674918 9.671855 9.633495 10.481166 9.579139 9.767859 9.645146 9.764426 9.560163 9.673672 9.515899
+time_old_ms: median 9.696 avg 10.692 min 9.603
+time_new_ms: median 9.672 avg 9.716 min 9.516
+speedup_new_vs_old (median): 1.002
+SUMMARY kernel=ext_bcond_3_ status=PASS mismatched_arrays=0 arrays=7 old_median_ms=9.696 new_median_ms=9.672 speedup=1.002
 ----------------------------------------------------------------
 Timing statistics (ms)
 variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
-old        20    2070.040    103.502     13.071   12.63     97.385    109.619     84.042     93.811    102.464    109.659    141.647    1
-new        20    2153.515    107.676     17.550   16.30     99.462    115.889     83.000     96.075    102.527    115.627    146.617    1
+old        20     213.850     10.692      4.169   38.99      8.741     12.644      9.603      9.650      9.696      9.751     28.365    2
+new        20     194.330      9.716      0.205    2.11      9.621      9.812      9.516      9.604      9.672      9.770     10.481    1
 
 comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
-new_vs_old       0.999    0.903     1.095      0.961     -4.174
+new_vs_old       1.002    0.993     1.011      1.100      0.976
 
 Notes: total = sum of all samples; std = sample standard deviation (n-1);
 cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;

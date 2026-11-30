@@ -1,2 +1,2 @@
 kernel,target,size,status,comparison,faster,baseline,speedup_median,speedup_median_ci95_low,speedup_median_ci95_high,speedup_mean,mean_diff_ms
-ext_init_horizontal_velocities_,cpu_parallel,4096x4096x20,PASS,new_vs_old,new,old,0.954149225,0.944103661,0.960049864,0.958155946,-2.62430525
+ext_init_horizontal_velocities_,cpu_parallel,1024x1024x20,PASS,new_vs_old,new,old,0.968152518,0.965167578,0.975724973,0.940540502,-0.379652

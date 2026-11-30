@@ -1,53 +1,53 @@
 ext_baropg_ differential benchmark
-timestamp_utc: 2026-11-30T20:34:14Z
+timestamp_utc: 2026-11-30T20:46:27Z
 target: cpu_parallel
-size: 4096x4096x20
+size: 1024x1024x20
 samples: 20
 cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_baropg/results/diff_cpu_parallel/raw/20261130T203414Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_baropg/results/diff_cpu_parallel/raw/20261130T204627Z.log
 ----------------------------------------------------------------
 kernel: ext_baropg_
 target: cpu_parallel
-size: im=4096 jm=4096 kb=20
+size: im=1024 jm=1024 kb=20
 samples: 20
 threads: 64
 global grav = 0.580879629
-global im = 4096
-global imm1 = 4095
-global jm = 4096
-global jmm1 = 4095
+global im = 1024
+global imm1 = 1023
+global jm = 1024
+global jmm1 = 1023
 global kb = 20
 global kbm1 = 19
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    rho          f32  3D      335544320            0            0            0 no
-1    rmean        f32  3D      335544320            0            0            0 no
-2    drhox        f32  3D      335544320            0            0            0 yes
-3    drhoy        f32  3D      335544320            0            0            0 yes
-4    zz           f32  3D      335544320            0            0            0 no
-5    dt           f32  3D      335544320            0            0            0 no
-6    dum          f32  2D       16777216            0            0            0 no
-7    dvm          f32  2D       16777216            0            0            0 no
-8    dx           f32  2D       16777216            0            0            0 no
-9    dy           f32  3D      335544320            0            0            0 no
-10   ramp         f32  3D      335544320            0            0            0 no
+0    rho          f32  3D       20971520            0            0            0 no
+1    rmean        f32  3D       20971520            0            0            0 no
+2    drhox        f32  3D       20971520            0            0            0 yes
+3    drhoy        f32  3D       20971520            0            0            0 yes
+4    zz           f32  3D       20971520            0            0            0 no
+5    dt           f32  3D       20971520            0            0            0 no
+6    dum          f32  2D        1048576            0            0            0 no
+7    dvm          f32  2D        1048576            0            0            0 no
+8    dx           f32  2D        1048576            0            0            0 no
+9    dy           f32  3D       20971520            0            0            0 no
+10   ramp         f32  3D       20971520            0            0            0 no
 
 result: PASS (0 of 11 arrays differ)
-SAMPLES_MS variant=old 628.325004 691.396314 716.264318 613.478631 661.635584 793.939614 923.485676 565.625886 536.490946 547.957850 632.697591 520.269290 522.257714 513.517812 516.114503 563.216761 512.515094 541.979865 504.858688 571.569317
-SAMPLES_MS variant=new 830.775307 929.168012 701.050050 693.297714 767.115779 638.390897 496.278886 508.372879 628.947539 483.047523 594.318383 487.271731 483.531258 530.189287 488.655304 490.181149 563.994390 480.519761 496.084534 515.138541
-time_old_ms: median 564.421 avg 603.880 min 504.859
-time_new_ms: median 522.664 avg 590.316 min 480.520
-speedup_new_vs_old (median): 1.080
-SUMMARY kernel=ext_baropg_ status=PASS mismatched_arrays=0 arrays=11 old_median_ms=564.421 new_median_ms=522.664 speedup=1.080
+SAMPLES_MS variant=old 47.110246 46.803480 48.522880 50.703695 51.748391 53.001570 54.634651 54.527522 54.302925 53.105812 54.552440 63.724999 53.684173 86.815219 140.526878 57.666421 52.309833 82.975150 55.308650 58.301570
+SAMPLES_MS variant=new 44.039786 44.326660 48.137855 48.003578 48.210580 51.310084 54.756009 50.521297 49.860802 51.350267 49.868856 73.282628 64.594602 56.912325 52.075480 50.878873 58.145906 50.442108 55.202098 51.174246
+time_old_ms: median 54.415 avg 61.016 min 46.803
+time_new_ms: median 51.027 avg 52.655 min 44.040
+speedup_new_vs_old (median): 1.066
+SUMMARY kernel=ext_baropg_ status=PASS mismatched_arrays=0 arrays=11 old_median_ms=54.415 new_median_ms=51.027 speedup=1.066
 ----------------------------------------------------------------
 Timing statistics (ms)
 variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
-old        20   12077.596    603.880    109.244   18.09    552.752    655.008    504.859    521.761    564.421    639.932    923.486    1
-new        20   11806.329    590.316    131.974   22.36    528.550    652.082    480.520    489.800    522.664    652.118    929.168    1
+old        20    1220.327     61.016     21.396   35.07     51.003     71.030     46.803     52.169     54.415     57.825    140.527    3
+new        20    1053.094     52.655      6.754   12.83     49.494     55.816     44.040     49.448     51.027     54.868     73.283    2
 
 comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
-new_vs_old       1.080    0.870     1.243      1.023     13.563
+new_vs_old       1.066    1.004     1.119      1.159      8.362
 
 Notes: total = sum of all samples; std = sample standard deviation (n-1);
 cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;

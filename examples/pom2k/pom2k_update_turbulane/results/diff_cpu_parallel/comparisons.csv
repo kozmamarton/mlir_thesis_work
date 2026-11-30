@@ -1,2 +1,2 @@
 kernel,target,size,status,comparison,faster,baseline,speedup_median,speedup_median_ci95_low,speedup_median_ci95_high,speedup_mean,mean_diff_ms
-ext_update_turbulane_,cpu_parallel,4096x4096x20,PASS,new_vs_old,new,old,0.988836967,0.97889956,0.995388745,0.942990814,-5.9845865
+ext_update_turbulane_,cpu_parallel,1024x1024x20,PASS,new_vs_old,new,old,1.06146627,0.940223008,1.09160937,1.02218398,0.2482641

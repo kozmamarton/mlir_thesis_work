@@ -1,0 +1,154 @@
+pom2k differential benchmarks (old = without custom fusion pass, new = with it)
+generated_at_utc: 2026-11-30T20:47:26Z
+target: cpu_parallel
+size: 1024x1024x20
+samples: 20
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
+logs: /home/mkozma/mlir_onlab/examples/pom2k/results/cpu_parallel/logs_20261130T204554Z
+
+kernel                             status         mismatched old_median_ms new_median_ms  speedup
+ext_advq_                          PASS           0                46.917       44.069    1.065
+ext_aam_                           PASS           0                15.653       15.642    1.001
+ext_advv_                          PASS           0                45.146       43.965    1.027
+ext_etf_update_                    PASS           0                 0.000        0.000    1.026
+ext_smol_adif_                     BUILD_FAIL     NA                   NA           NA       NA
+ext_add_ad_2d_                     PASS           0                 0.235        0.311    0.756
+ext_apply_filter_                  PASS           0                 9.505        9.358    1.016
+ext_final_internal_update_         PASS           0                 2.058        2.129    0.966
+ext_time_internal_forward_         PASS           0                 0.508        0.378    1.342
+ext_adjust_u_v_                    PASS           0                24.694       24.091    1.025
+ext_baropg_                        PASS           0                54.415       51.027    1.066
+ext_flux_update_                   PASS           0                 0.357        0.373    0.958
+ext_uaf_                           PASS           0                 1.246        0.982    1.269
+ext_advave_                        PASS           0                 4.091        3.644    1.123
+ext_bcond_1_                       PASS           0                 0.260        0.258    1.007
+ext_init_horizontal_velocities_    PASS           0                 5.965        6.162    0.968
+ext_update_turbulane_              PASS           0                11.007       10.369    1.061
+ext_bcond_2_                       PASS           0                 0.442        0.466    0.949
+ext_init_internal_                 NO_FUNCTION    -                     -            -        -
+ext_update_u_v_                    PASS           0                18.853       19.281    0.978
+ext_bcond_3_                       PASS           0                 9.696        9.672    1.002
+ext_profq_                         NO_FUNCTION    -                     -            -        -
+ext_updeta_t_s_                    PASS           0                 8.951        8.966    0.998
+ext_advt1_                         PASS           0                67.679       66.170    1.023
+ext_bcond_5_                       PASS           0                 3.365        3.289    1.023
+ext_proft_                         BUILD_FAIL     NA                   NA           NA       NA
+ext_vaf_                           PASS           0                 1.389        1.255    1.107
+ext_dens_                          BUILD_FAIL     NA                   NA           NA       NA
+ext_profu_                         PASS           0                80.776       71.432    1.131
+ext_vert_avgs_                     PASS           0                11.772       17.054    0.690
+ext_advu_                          PASS           0                38.846       37.781    1.028
+ext_elf_update_                    PASS           0                 0.308        0.315    0.980
+ext_profv_                         PASS           0                82.551       83.693    0.986
+
+PASS: 28
+FAIL: 0
+OTHER: 5
+
+Timing statistics per kernel (ms)
+kernel                             variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
+ext_advq_                          old        20     954.441     47.722     14.278   29.92     41.040     54.404     27.884     45.464     46.917     48.356     82.118    8
+ext_advq_                          new        20     851.325     42.566      8.778   20.62     38.458     46.675     27.134     38.862     44.069     45.952     62.050    4
+ext_aam_                           old        20     288.656     14.433      3.946   27.34     12.586     16.280      8.395     13.347     15.653     15.693     23.351    6
+ext_aam_                           new        20     290.053     14.503      4.764   32.85     12.273     16.732      8.521     10.536     15.642     15.761     29.182    1
+ext_advv_                          old        20     854.877     42.744      5.840   13.66     40.011     45.477     25.772     37.663     45.146     46.367     49.749    0
+ext_advv_                          new        20     845.690     42.284      6.213   14.69     39.377     45.192     31.713     39.109     43.965     45.153     57.200    1
+ext_etf_update_                    old        20       0.001      0.000      0.000   13.94      0.000      0.000      0.000      0.000      0.000      0.000      0.000    0
+ext_etf_update_                    new        20       0.001      0.000      0.000   16.88      0.000      0.000      0.000      0.000      0.000      0.000      0.000    2
+ext_add_ad_2d_                     old        20       4.726      0.236      0.003    1.27      0.235      0.238      0.233      0.234      0.235      0.238      0.243    0
+ext_add_ad_2d_                     new        20       6.237      0.312      0.006    1.81      0.309      0.314      0.303      0.309      0.311      0.315      0.324    1
+ext_apply_filter_                  old        20     190.851      9.543      0.242    2.54      9.429      9.656      9.111      9.411      9.505      9.611     10.284    1
+ext_apply_filter_                  new        20     187.785      9.389      0.246    2.62      9.274      9.504      8.928      9.283      9.358      9.466      9.984    3
+ext_final_internal_update_         old        20      41.986      2.099      0.125    5.94      2.041      2.158      1.934      2.020      2.058      2.175      2.359    0
+ext_final_internal_update_         new        20      57.118      2.856      3.481  121.90      1.227      4.485      1.839      1.915      2.129      2.214     17.630    1
+ext_time_internal_forward_         old        20       9.683      0.484      0.178   36.81      0.401      0.568      0.296      0.305      0.508      0.653      0.690    0
+ext_time_internal_forward_         new        20       7.170      0.358      0.126   35.09      0.300      0.417      0.227      0.230      0.378      0.477      0.498    0
+ext_adjust_u_v_                    old        20     627.742     31.387     14.479   46.13     24.611     38.163     16.439     23.131     24.694     36.625     74.869    2
+ext_adjust_u_v_                    new        20     519.802     25.990      6.837   26.31     22.790     29.190     17.582     22.470     24.091     25.834     43.084    4
+ext_baropg_                        old        20    1220.326     61.016     21.396   35.07     51.003     71.030     46.803     52.169     54.415     57.825    140.527    3
+ext_baropg_                        new        20    1053.094     52.655      6.754   12.83     49.494     55.816     44.040     49.448     51.027     54.868     73.283    2
+ext_flux_update_                   old        20       7.215      0.361      0.016    4.53      0.353      0.368      0.339      0.356      0.357      0.362      0.426    2
+ext_flux_update_                   new        20       7.480      0.374      0.005    1.40      0.372      0.376      0.368      0.370      0.373      0.377      0.388    1
+ext_uaf_                           old        20      24.760      1.238      0.068    5.48      1.206      1.270      1.156      1.176      1.246      1.266      1.385    0
+ext_uaf_                           new        20      19.610      0.980      0.029    2.97      0.967      0.994      0.941      0.956      0.982      0.997      1.060    1
+ext_advave_                        old        20     104.989      5.249      3.997   76.13      3.379      7.120      3.716      3.858      4.091      4.277     20.700    2
+ext_advave_                        new        20     147.966      7.398     13.595  183.75      1.036     13.761      3.372      3.488      3.644      4.614     64.775    4
+ext_bcond_1_                       old        20       5.021      0.251      0.056   22.35      0.225      0.277      0.150      0.255      0.260      0.266      0.418    5
+ext_bcond_1_                       new        20       5.556      0.278      0.191   68.62      0.189      0.367      0.146      0.234      0.258      0.268      1.064    6
+ext_init_horizontal_velocities_    old        20     120.108      6.005      0.090    1.50      5.963      6.048      5.927      5.955      5.965      6.011      6.319    3
+ext_init_horizontal_velocities_    new        20     127.701      6.385      0.929   14.56      5.950      6.820      6.132      6.151      6.162      6.188     10.329    3
+ext_update_turbulane_              old        20     228.788     11.439      2.593   22.66     10.226     12.653      9.145      9.714     11.007     11.146     19.570    3
+ext_update_turbulane_              new        20     223.823     11.191      3.779   33.76      9.423     12.960      9.024      9.988     10.369     10.864     26.815    2
+ext_bcond_2_                       old        20      10.972      0.549      0.486   88.52      0.321      0.776      0.407      0.417      0.442      0.458      2.608    1
+ext_bcond_2_                       new        20       9.558      0.478      0.036    7.58      0.461      0.495      0.438      0.449      0.466      0.499      0.588    1
+ext_update_u_v_                    old        20     416.699     20.835      5.484   26.32     18.268     23.402     16.532     17.282     18.853     23.286     38.820    1
+ext_update_u_v_                    new        20     409.390     20.470      4.830   23.59     18.209     22.730     16.390     17.342     19.281     20.978     36.821    1
+ext_bcond_3_                       old        20     213.850     10.692      4.169   38.99      8.741     12.644      9.603      9.650      9.696      9.751     28.365    2
+ext_bcond_3_                       new        20     194.330      9.716      0.205    2.11      9.621      9.812      9.516      9.604      9.672      9.770     10.481    1
+ext_updeta_t_s_                    old        20     232.123     11.606     11.056   95.26      6.432     16.780      6.542      8.890      8.951     10.348     58.337    3
+ext_updeta_t_s_                    new        20     191.810      9.591      2.662   27.76      8.345     10.837      6.292      8.928      8.966      9.933     19.687    4
+ext_advt1_                         old        20    1464.350     73.217     20.503   28.00     63.622     82.813     49.594     64.799     67.679     72.586    133.747    5
+ext_advt1_                         new        20    1350.590     67.530     12.669   18.76     61.600     73.459     44.241     63.526     66.170     69.485    107.538    4
+ext_bcond_5_                       old        20     106.621      5.331      5.046   94.66      2.969      7.693      3.226      3.254      3.365      5.865     26.107    1
+ext_bcond_5_                       new        20     102.002      5.100      4.386   86.01      3.047      7.153      3.228      3.265      3.289      5.785     23.065    1
+ext_vaf_                           old        20      27.964      1.398      0.416   29.76      1.203      1.593      0.837      1.328      1.389      1.427      2.986    4
+ext_vaf_                           new        20      24.216      1.211      0.140   11.59      1.145      1.276      0.805      1.213      1.255      1.292      1.334    3
+ext_profu_                         old        20    1639.787     81.989     10.735   13.09     76.965     87.014     69.691     74.264     80.776     85.882    118.783    1
+ext_profu_                         new        20    1529.533     76.477      8.008   10.47     72.729     80.224     67.925     69.651     71.432     85.106     88.944    0
+ext_vert_avgs_                     old        20     233.483     11.674      0.563    4.82     11.411     11.937     10.277     11.606     11.772     11.910     12.914    3
+ext_vert_avgs_                     new        20     365.357     18.268      5.908   32.34     15.503     21.033     13.126     16.993     17.054     17.257     41.150    8
+ext_advu_                          old        20     766.006     38.300      7.255   18.94     34.905     41.696     23.534     37.773     38.846     40.271     56.834    4
+ext_advu_                          new        20     759.315     37.966      5.133   13.52     35.564     40.368     23.107     36.607     37.781     39.248     48.659    3
+ext_elf_update_                    old        20       6.250      0.313      0.014    4.63      0.306      0.319      0.305      0.307      0.308      0.312      0.372    1
+ext_elf_update_                    new        20       6.423      0.321      0.024    7.46      0.310      0.332      0.310      0.311      0.315      0.320      0.419    2
+ext_profv_                         old        20    1721.952     86.098     11.384   13.22     80.770     91.426     70.588     80.746     82.551     91.001    118.636    1
+ext_profv_                         new        20    1684.596     84.230      9.331   11.08     79.863     88.597     69.024     79.606     83.693     85.907    115.277    3
+
+kernel                             comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
+ext_advq_                          new_vs_old       1.065    1.020     1.159      1.121      5.156
+ext_aam_                           new_vs_old       1.001    0.949     1.174      0.995     -0.070
+ext_advv_                          new_vs_old       1.027    0.916     1.116      1.011      0.459
+ext_etf_update_                    new_vs_old       1.026    0.987     1.169      1.045      0.000
+ext_add_ad_2d_                     new_vs_old       0.756    0.746     0.762      0.758     -0.076
+ext_apply_filter_                  new_vs_old       1.016    1.001     1.029      1.016      0.153
+ext_final_internal_update_         new_vs_old       0.966    0.933     1.079      0.735     -0.757
+ext_time_internal_forward_         new_vs_old       1.342    0.660     2.769      1.350      0.126
+ext_adjust_u_v_                    new_vs_old       1.025    0.962     1.399      1.208      5.397
+ext_baropg_                        new_vs_old       1.066    1.004     1.119      1.159      8.362
+ext_flux_update_                   new_vs_old       0.958    0.948     0.972      0.965     -0.013
+ext_uaf_                           new_vs_old       1.269    1.198     1.305      1.263      0.257
+ext_advave_                        new_vs_old       1.123    0.922     1.175      0.710     -2.149
+ext_bcond_1_                       new_vs_old       1.007    0.970     1.035      0.904     -0.027
+ext_init_horizontal_velocities_    new_vs_old       0.968    0.965     0.976      0.941     -0.380
+ext_update_turbulane_              new_vs_old       1.061    0.940     1.092      1.022      0.248
+ext_bcond_2_                       new_vs_old       0.949    0.863     0.996      1.148      0.071
+ext_update_u_v_                    new_vs_old       0.978    0.876     1.124      1.018      0.365
+ext_bcond_3_                       new_vs_old       1.002    0.993     1.011      1.100      0.976
+ext_updeta_t_s_                    new_vs_old       0.998    0.943     1.135      1.210      2.016
+ext_advt1_                         new_vs_old       1.023    0.972     1.078      1.084      5.688
+ext_bcond_5_                       new_vs_old       1.023    0.584     1.778      1.045      0.231
+ext_vaf_                           new_vs_old       1.107    1.059     1.149      1.155      0.187
+ext_profu_                         new_vs_old       1.131    0.915     1.211      1.072      5.513
+ext_vert_avgs_                     new_vs_old       0.690    0.678     0.698      0.639     -6.594
+ext_advu_                          new_vs_old       1.028    0.993     1.076      1.009      0.335
+ext_elf_update_                    new_vs_old       0.980    0.968     0.996      0.973     -0.009
+ext_profv_                         new_vs_old       0.986    0.958     1.099      1.022      1.868
+
+Aggregates over the 28 kernels with status PASS (of 28 timed)
+variant    sum_total_ms  sum_mean_ms  sum_median_ms  mean_cv_%  max_cv_%
+old           11524.226      576.211        546.686      28.63     95.26
+new           10977.528      548.876        532.131      30.10    183.75
+
+comparison   geomean_spdup  min_spdup  max_spdup spdup_of_sums faster slower  n.s.
+new_vs_old           1.013      0.690      1.342         1.050      5      6    17
+
+Notes: total = sum of all samples; std = sample standard deviation (n-1);
+cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;
+outl = Tukey outliers (outside Q1 - 1.5 IQR .. Q3 + 1.5 IQR).
+A_vs_B: speedup of A over B = time(B) / time(A), > 1 means A is faster;
+spdup_med ci95 = percentile bootstrap (2000 resamples); diff_ms = mean(B) - mean(A).
+sum_total_ms = sum over kernels of all samples; sum_mean_ms = expected time
+of one call of every kernel; geomean/min/max_spdup over the per-kernel
+median speedups; spdup_of_sums = sum_mean_ms(B) / sum_mean_ms(A);
+faster/slower/n.s. = kernels whose spdup_med ci95 lies entirely above 1,
+entirely below 1, or contains 1 (no significant difference).

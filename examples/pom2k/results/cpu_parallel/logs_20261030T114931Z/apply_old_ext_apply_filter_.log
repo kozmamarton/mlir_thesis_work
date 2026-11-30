@@ -1,7 +1,0 @@
-Generating ext_apply_filter_
-Running command:
-  /home/mkozma/mlir_onlab/build/tools/tutorial-opt -pass-pipeline="builtin.module(reinterpret-flat-array-access)" < /home/mkozma/mlir_onlab/src/pom2k_generated_affine_loops/mlir/ext_apply_filter_.mlir | /home/mkozma/mlir_onlab/build/tools/tutorial-opt --allow-unregistered-dialect --debug --debug-only=affine-parallelize,scf-parallel-loop-fusion -pass-pipeline="builtin.module(inline,canonicalize,func.func(loop-invariant-code-motion,canonicalize,cse,affine-loop-invariant-code-motion,canonicalize,cse,affine-loop-fusion{maximal=true},canonicalize,cse,mem2reg,canonicalize,cse,affine-scalrep,canonicalize,cse,affine-parallelize,canonicalize,cse,scf-parallel-loop-fusion,canonicalize,cse,lower-affine,canonicalize,cse,scf-sink-into-nested-parallel,canonicalize,cse,scf-parallel-loop-fusion,canonicalize,cse))" > /home/mkozma/mlir_onlab/src/loop_fusion/pom2k/compare/old/ext_apply_filter_.mlir
-<unknown>:0: error: MLIR Textual PassPipeline Parser:1:1: error: 'inline' does not refer to a registered pass or pass pipeline
-inline,canonicalize,func.func(loop-invariant-code-motion,canonicalize,cse,affine-loop-invariant-code-motion,canonicalize,cse,affine-loop-fusion{maximal=true},canonicalize,cse,mem2reg,canonicalize,cse,affine-scalrep,canonicalize,cse,affine-parallelize,canonicalize,cse,scf-parallel-loop-fusion,canonicalize,cse,lower-affine,canonicalize,cse,scf-sink-into-nested-parallel,canonicalize,cse,scf-parallel-loop-fusion,canonicalize,cse)
-^
-

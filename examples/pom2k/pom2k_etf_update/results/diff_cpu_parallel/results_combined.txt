@@ -1,43 +1,43 @@
 ext_etf_update_ differential benchmark
-timestamp_utc: 2026-11-30T20:33:03Z
+timestamp_utc: 2026-11-30T20:46:12Z
 target: cpu_parallel
-size: 4096x4096x20
+size: 1024x1024x20
 samples: 20
 cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_etf_update/results/diff_cpu_parallel/raw/20261130T203303Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_etf_update/results/diff_cpu_parallel/raw/20261130T204612Z.log
 ----------------------------------------------------------------
 kernel: ext_etf_update_
 target: cpu_parallel
-size: im=4096 jm=4096 kb=20
+size: im=1024 jm=1024 kb=20
 samples: 20
 threads: 64
-global im = 4096
-global jm = 4096
+global im = 1024
+global jm = 1024
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
 0    iext         i32  sel             1            0            0            0 no
 1    isplit       i32  sel             1            0            0            0 no
-2    smoth        f32  3D      335544320            0            0            0 no
-3    etf          f32  3D      335544320            0            0            0 no
-4    elf          f32  3D      335544320            0            0            0 no
-5    fsm          f32  3D      335544320            0            0            0 no
+2    smoth        f32  3D       20971520            0            0            0 no
+3    etf          f32  3D       20971520            0            0            0 no
+4    elf          f32  3D       20971520            0            0            0 no
+5    fsm          f32  3D       20971520            0            0            0 no
 
 result: PASS (0 of 6 arrays differ)
-SAMPLES_MS variant=old 0.000059 0.000187 0.000048 0.000045 0.000039 0.000040 0.000039 0.000036 0.000038 0.000042 0.000036 0.000036 0.000036 0.000034 0.000036 0.000037 0.000034 0.000039 0.000037 0.000036
-SAMPLES_MS variant=new 0.000083 0.000037 0.000052 0.000042 0.000052 0.000043 0.000035 0.000037 0.000044 0.000039 0.000042 0.000037 0.000039 0.000038 0.000034 0.000035 0.000042 0.000038 0.000038 0.000038
+SAMPLES_MS variant=old 0.000055 0.000046 0.000054 0.000045 0.000048 0.000041 0.000044 0.000039 0.000035 0.000042 0.000040 0.000046 0.000040 0.000037 0.000036 0.000036 0.000034 0.000040 0.000040 0.000038
+SAMPLES_MS variant=new 0.000066 0.000039 0.000045 0.000039 0.000043 0.000040 0.000036 0.000038 0.000037 0.000043 0.000040 0.000040 0.000037 0.000037 0.000036 0.000036 0.000036 0.000033 0.000040 0.000039
 time_old_ms: median 0.000 avg 0.000 min 0.000
 time_new_ms: median 0.000 avg 0.000 min 0.000
-speedup_new_vs_old (median): 0.974
-SUMMARY kernel=ext_etf_update_ status=PASS mismatched_arrays=0 arrays=6 old_median_ms=0.000 new_median_ms=0.000 speedup=0.974
+speedup_new_vs_old (median): 1.026
+SUMMARY kernel=ext_etf_update_ status=PASS mismatched_arrays=0 arrays=6 old_median_ms=0.000 new_median_ms=0.000 speedup=1.026
 ----------------------------------------------------------------
 Timing statistics (ms)
 variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
-old        20       0.001      0.000      0.000   71.79      0.000      0.000      0.000      0.000      0.000      0.000      0.000    3
-new        20       0.001      0.000      0.000   25.49      0.000      0.000      0.000      0.000      0.000      0.000      0.000    3
+old        20       0.001      0.000      0.000   13.94      0.000      0.000      0.000      0.000      0.000      0.000      0.000    0
+new        20       0.001      0.000      0.000   16.88      0.000      0.000      0.000      0.000      0.000      0.000      0.000    2
 
 comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
-new_vs_old       0.974    0.869     1.040      1.105      0.000
+new_vs_old       1.026    0.987     1.169      1.045      0.000
 
 Notes: total = sum of all samples; std = sample standard deviation (n-1);
 cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;

@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 # Differential benchmark of one pom2k kernel: lowers the pipeline output without
 # (old) and with (new) the custom fusion pass, links both into the kernel's
-# generated harness, runs it and records the results. On gpu_a100/gpu_v100 the harness
+# generated harness and runs it. On gpu_a100/gpu_v100 the harness
 # also runs the kernel's native CUDA reference (<kernel dir>/cuda_ref.cu), on
 # gpu_amd its native HIP reference (<kernel dir>/hip_ref.hip).
 #
 # Compilers and library paths: examples/pom2k/benchmark.conf (BENCH_CONF).
-# Besides results_combined.{txt,csv}, a successful run writes the timing
-# statistics of lib/bench_stats.py to results/diff_<target>/{stats,
-# comparisons,samples}.csv.
+# Nothing is stored: the lowering/build logs and the harness output live in a
+# temporary directory, failing steps print their log, and the harness output
+# (including every timing sample, SAMPLES_MS) and the timing statistics of
+# lib/bench_stats.py go to stdout. The last line is always a machine-readable
+# "SUMMARY kernel=... status=... mismatched_arrays=..." line, which
+# run_all_benchmarks.sh collects into the overall summary.
 #
 # Called through <kernel dir>/run_diff_benchmark.sh, which sets KERNEL and
 # KERNEL_DIR. Usage:
@@ -86,77 +89,14 @@ elif [[ -n "$MEMORY" ]]; then
   echo "--memory is only supported for gpu_amd" >&2; exit 2
 fi
 
-RESULTS_DIR="$KERNEL_DIR/results/diff_$TARGET"
-RAW_DIR="$RESULTS_DIR/raw"
-LOG_DIR="$RESULTS_DIR/logs"
-mkdir -p "$RAW_DIR" "$LOG_DIR"
-STAMP="$(date -u +"%Y%m%dT%H%M%SZ")"
-TS="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-RAW_FILE="$RAW_DIR/${STAMP}.log"
-TXT_OUT="$RESULTS_DIR/results_combined.txt"
-CSV_OUT="$RESULTS_DIR/results_combined.csv"
+WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/pom2k_${KERNEL}_XXXXXX")"
+trap 'rm -rf "$WORK_DIR"' EXIT
+LOG_DIR="$WORK_DIR"
+RAW_FILE="$WORK_DIR/harness.log"
 BIN="$KERNEL_DIR/diff_${TARGET}.out"
-# Timing statistics of the last successful run (lib/bench_stats.py); removed up
-# front so that a failed run leaves none behind.
-rm -f "$RESULTS_DIR/stats.csv" "$RESULTS_DIR/comparisons.csv" "$RESULTS_DIR/samples.csv"
-STATS_TXT=""
-
-CPU_MODEL="$(lscpu 2>/dev/null | awk -F: '/Model name:/ {gsub(/^[ \t]+/, "", $2); print $2; exit}')"
-CPU_MODEL="${CPU_MODEL:-unknown}"
-GPU_MODEL=""
-if [[ "$TARGET" == "gpu_a100" || "$TARGET" == "gpu_v100" ]]; then
-  GPU_MODEL="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -n 1)"
-  GPU_MODEL="${GPU_MODEL:-unknown}"
-elif [[ "$TARGET" == "gpu_amd" ]]; then
-  # Marketing name of the first GPU agent (rocminfo lists the CPU agents too).
-  GPU_MODEL="$("$ROCM_PATH/bin/rocminfo" 2>/dev/null | awk -F: '
-    /Marketing Name:/ { name = $2 }
-    /Device Type:/ && $2 ~ /GPU/ { gsub(/^[ \t]+|[ \t]+$/, "", name); print name; exit }')"
-  GPU_MODEL="${GPU_MODEL:-unknown}"
-fi
 
 record() {
-  local status="$1" mismatched="${2-}" old_ms="${3-}" new_ms="${4-}" speedup="${5-}"
-  local ref_ms="${6-}" speedup_ref="${7-}"
-  {
-    echo "$KERNEL differential benchmark"
-    echo "timestamp_utc: $TS"
-    echo "target: $TARGET"
-    echo "size: $SIZE"
-    echo "samples: $SAMPLES"
-    echo "cpu_model: $CPU_MODEL"
-    [[ -n "$GPU_MODEL" ]] && echo "gpu_model: $GPU_MODEL"
-    [[ -n "$MEMORY" ]] && echo "memory: $MEMORY"
-    echo "status: $status"
-    echo "raw_output_file: $RAW_FILE"
-    echo "----------------------------------------------------------------"
-    [[ -f "$RAW_FILE" ]] && cat "$RAW_FILE"
-    if [[ -n "$STATS_TXT" ]]; then
-      echo "----------------------------------------------------------------"
-      echo "$STATS_TXT"
-    fi
-  } > "$TXT_OUT"
-  if [[ "$TARGET" == "gpu_amd" ]]; then
-    printf '%s\n' 'timestamp,kernel,target,size,samples,cpu_model,gpu_model,memory,status,mismatched_arrays,old_median_ms,new_median_ms,hip_median_ms,speedup,speedup_new_vs_hip,raw_output_file' > "$CSV_OUT"
-    printf '"%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s"\n' \
-      "$TS" "$KERNEL" "$TARGET" "$SIZE" "$SAMPLES" "$CPU_MODEL" "$GPU_MODEL" "$MEMORY" "$status" \
-      "$mismatched" "$old_ms" "$new_ms" "$ref_ms" "$speedup" "$speedup_ref" "$RAW_FILE" >> "$CSV_OUT"
-    echo "SUMMARY kernel=$KERNEL status=$status mismatched_arrays=${mismatched:-NA} old_median_ms=${old_ms:-NA} new_median_ms=${new_ms:-NA} hip_median_ms=${ref_ms:-NA} speedup=${speedup:-NA} speedup_new_vs_hip=${speedup_ref:-NA} memory=$MEMORY"
-    return
-  fi
-  if [[ "$TARGET" == "gpu_a100" || "$TARGET" == "gpu_v100" ]]; then
-    printf '%s\n' 'timestamp,kernel,target,size,samples,cpu_model,gpu_model,status,mismatched_arrays,old_median_ms,new_median_ms,cuda_median_ms,speedup,speedup_new_vs_cuda,raw_output_file' > "$CSV_OUT"
-    printf '"%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s"\n' \
-      "$TS" "$KERNEL" "$TARGET" "$SIZE" "$SAMPLES" "$CPU_MODEL" "$GPU_MODEL" "$status" \
-      "$mismatched" "$old_ms" "$new_ms" "$ref_ms" "$speedup" "$speedup_ref" "$RAW_FILE" >> "$CSV_OUT"
-    echo "SUMMARY kernel=$KERNEL status=$status mismatched_arrays=${mismatched:-NA} old_median_ms=${old_ms:-NA} new_median_ms=${new_ms:-NA} cuda_median_ms=${ref_ms:-NA} speedup=${speedup:-NA} speedup_new_vs_cuda=${speedup_ref:-NA}"
-    return
-  fi
-  printf '%s\n' 'timestamp,kernel,target,size,samples,cpu_model,status,mismatched_arrays,old_median_ms,new_median_ms,speedup,raw_output_file' > "$CSV_OUT"
-  printf '"%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s","%s"\n' \
-    "$TS" "$KERNEL" "$TARGET" "$SIZE" "$SAMPLES" "$CPU_MODEL" "$status" \
-    "$mismatched" "$old_ms" "$new_ms" "$speedup" "$RAW_FILE" >> "$CSV_OUT"
-  echo "SUMMARY kernel=$KERNEL status=$status mismatched_arrays=${mismatched:-NA} old_median_ms=${old_ms:-NA} new_median_ms=${new_ms:-NA} speedup=${speedup:-NA}"
+  echo "SUMMARY kernel=$KERNEL status=$1 mismatched_arrays=${2:-NA}"
 }
 
 if [[ -n "$REF" && ! -f "$KERNEL_DIR/$REF_SRC" ]]; then
@@ -177,7 +117,8 @@ lower_variant() {
   local renamed="$ll_dir/${KERNEL}_${LL_SUFFIX}_${variant}.ll"
   [[ -f "$input" ]] || { echo "missing $input" >&2; return 1; }
   OUTPUT_DIR_LL="$ll_dir" OUTPUT_DIR_MLIR="$mlir_dir" \
-    "$LOWER_SCRIPT" "$input" > "$LOG_DIR/lower_${variant}.log" 2>&1 || return 1
+    "$LOWER_SCRIPT" "$input" > "$LOG_DIR/lower_${variant}.log" 2>&1 ||
+    { cat "$LOG_DIR/lower_${variant}.log" >&2; return 1; }
   sed "s/@${KERNEL}(/@${KERNEL}_${variant}(/g" "$ll" > "$renamed" || return 1
   local defs remaining
   defs="$(grep -c "^define .*@${KERNEL}_${variant}(" "$renamed")"
@@ -204,8 +145,9 @@ if [[ "$MEMORY" == "device" ]]; then
       | sed "s/^/$v: /" >> "$LOG_DIR/host_access.log"
   done
   if [[ -s "$LOG_DIR/host_access.log" ]]; then
-    echo "[$KERNEL] the lowered code accesses the arrays on the host" \
-      "(see $LOG_DIR/host_access.log); rerun with --memory managed" >&2
+    cat "$LOG_DIR/host_access.log" >&2
+    echo "[$KERNEL] the lowered code accesses the arrays on the host;" \
+      "rerun with --memory managed" >&2
     record HOST_ACCESS
     exit 7
   fi
@@ -268,21 +210,14 @@ rc="${PIPESTATUS[0]}"
 summary="$(grep '^SUMMARY ' "$RAW_FILE" | tail -n 1)"
 field() { sed -nE "s/.* $1=([^ ]+).*/\1/p" <<< "$summary"; }
 if [[ "$rc" == "0" || "$rc" == "1" ]] && [[ -n "$summary" ]]; then
-  if STATS_TXT="$(python3 -I "$LIB_DIR/bench_stats.py" kernel --raw "$RAW_FILE" \
-                    --kernel "$KERNEL" --target "$TARGET" --size "$SIZE" \
-                    --out-dir "$RESULTS_DIR")"; then
-    echo ""
-    echo "$STATS_TXT"
-  else
+  echo ""
+  python3 -I "$LIB_DIR/bench_stats.py" kernel "$RAW_FILE" ||
     echo "[$KERNEL] computing the timing statistics failed" >&2
-  fi
-  record "$(field status)" "$(field mismatched_arrays)" "$(field old_median_ms)" \
-    "$(field new_median_ms)" "$(field speedup)" "$(field "${REF}_median_ms")" \
-    "$(field "speedup_new_vs_${REF}")"
+  record "$(field status)" "$(field mismatched_arrays)"
   exit "$rc"
 fi
 if (( rc > 128 )); then
-  echo "harness terminated by signal $((rc - 128))" | tee -a "$RAW_FILE"
+  echo "harness terminated by signal $((rc - 128))"
 fi
 record "CRASH(rc=$rc)"
 exit 5
