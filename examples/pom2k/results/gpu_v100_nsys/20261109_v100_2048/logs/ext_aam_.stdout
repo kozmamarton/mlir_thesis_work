@@ -1,0 +1,32 @@
+kernel: ext_aam_
+target: gpu_v100
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
+prefetch: yes
+size: im=2048 jm=2048 kb=20
+samples: 10
+compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
+global horcon = 0.587375224
+global im = 2048
+global imm1 = 2047
+global jm = 2048
+global jmm1 = 2047
+global kbm1 = 19
+
+arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
+0    aam          f32  3D       83886080            0            0            0            0            0            0            0 yes
+1    dx           f32  2D        4194304            0            0            0            0            0            0            0 no
+2    dy           f32  2D        4194304            0            0            0            0            0            0            0 no
+3    u            f32  3D       83886080            0            0            0            0            0            0            0 no
+4    v            f32  3D       83886080            0            0            0            0            0            0            0 no
+
+result: PASS (0 of 5 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
+time_old_ms: median 2.494 avg 2.497 min 2.485
+time_new_ms: median 2.540 avg 2.542 min 2.535
+time_cuda_ms: median 1.971 avg 1.972 min 1.966
+speedup_new_vs_old (median): 0.982
+speedup_new_vs_cuda (median): 0.776
+SUMMARY kernel=ext_aam_ status=PASS mismatched_arrays=0 arrays=5 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=2.494 new_median_ms=2.540 cuda_median_ms=1.971 speedup=0.982 speedup_new_vs_cuda=0.776
+Generating '/tmp/nsys-report-1aa3.qdstrm'
+[1/1] [0%                          ] ext_aam_.nsys-rep[1/1] [0%                          ] ext_aam_.nsys-rep[1/1] [=========43%                ] ext_aam_.nsys-rep[1/1] [=====================86%    ] ext_aam_.nsys-rep[1/1] [8%                          ] ext_aam_.nsys-rep[1/1] [6%                          ] ext_aam_.nsys-rep[1/1] [7%                          ] ext_aam_.nsys-rep[1/1] [=========45%                ] ext_aam_.nsys-rep[1/1] [============55%             ] ext_aam_.nsys-rep[1/1] [========================100%] ext_aam_.nsys-rep[1/1] [========================100%] ext_aam_.nsys-rep
+Generated:
+    /home/mkozma/mlir_onlab/examples/pom2k/results/gpu_v100_nsys/20261109_v100_2048/rep/ext_aam_.nsys-rep

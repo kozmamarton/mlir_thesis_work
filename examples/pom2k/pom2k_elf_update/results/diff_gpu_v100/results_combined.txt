@@ -1,37 +1,37 @@
 ext_elf_update_ differential benchmark
-timestamp_utc: 2026-11-09T12:05:01Z
+timestamp_utc: 2026-11-20T11:50:44Z
 target: gpu_v100
-size: 2048x2048x20
+size: 4096x4096x20
 samples: 20
-cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
-gpu_model: Tesla V100S-PCIE-32GB
+cpu_model: Intel(R) Xeon(R) Gold 5118 CPU @ 2.30GHz
+gpu_model: Tesla V100-PCIE-16GB
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_elf_update/results/diff_gpu_v100/raw/20261109T120501Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_elf_update/results/diff_gpu_v100/raw/20261120T115044Z.log
 ----------------------------------------------------------------
 kernel: ext_elf_update_
 target: gpu_v100
-gpu: Tesla V100S-PCIE-32GB (sm_70, device 0)
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
 prefetch: yes
-size: im=2048 jm=2048 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
 compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
 global dte2 = 1.13939095
-global im = 2048
-global imm1 = 2047
-global jmm1 = 2047
+global im = 4096
+global imm1 = 4095
+global jmm1 = 4095
 
 arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
-0    elf          f32  2D        4194304            0            0            0            0            0            0            0 yes
-1    elb          f32  2D        4194304            0            0            0            0            0            0            0 no
-2    fluxua       f32  3D       83886080            0            0            0            0            0            0            0 no
-3    fluxva       f32  2D        4194304            0            0            0            0            0            0            0 no
-4    art          f32  2D        4194304            0            0            0            0            0            0            0 no
-5    vfluxf       f32  2D        4194304            0            0            0            0            0            0            0 no
+0    elf          f32  2D       16777216            0            0            0            0            0            0            0 yes
+1    elb          f32  2D       16777216            0            0            0            0            0            0            0 no
+2    fluxua       f32  3D      335544320            0            0            0            0            0            0            0 no
+3    fluxva       f32  2D       16777216            0            0            0            0            0            0            0 no
+4    art          f32  2D       16777216            0            0            0            0            0            0            0 no
+5    vfluxf       f32  2D       16777216            0            0            0            0            0            0            0 no
 
 result: PASS (0 of 6 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
-time_old_ms: median 0.151 avg 0.153 min 0.145
-time_new_ms: median 0.148 avg 0.150 min 0.144
-time_cuda_ms: median 0.135 avg 0.135 min 0.133
-speedup_new_vs_old (median): 1.021
-speedup_new_vs_cuda (median): 0.914
-SUMMARY kernel=ext_elf_update_ status=PASS mismatched_arrays=0 arrays=6 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=0.151 new_median_ms=0.148 cuda_median_ms=0.135 speedup=1.021 speedup_new_vs_cuda=0.914
+time_old_ms: median 0.552 avg 0.552 min 0.547
+time_new_ms: median 0.565 avg 0.566 min 0.561
+time_cuda_ms: median 0.531 avg 0.531 min 0.529
+speedup_new_vs_old (median): 0.977
+speedup_new_vs_cuda (median): 0.940
+SUMMARY kernel=ext_elf_update_ status=PASS mismatched_arrays=0 arrays=6 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=0.552 new_median_ms=0.565 cuda_median_ms=0.531 speedup=0.977 speedup_new_vs_cuda=0.940

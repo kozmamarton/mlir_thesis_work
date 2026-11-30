@@ -1,0 +1,31 @@
+kernel: ext_update_turbulane_
+target: gpu_v100
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
+prefetch: yes
+size: im=2048 jm=2048 kb=20
+samples: 10
+compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
+global im = 2048
+global jm = 2048
+global kb = 20
+
+arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
+0    q2           f32  3D       83886080            0            0            0            0            0            0            0 yes
+1    q2b          f32  3D       83886080            0            0            0            0            0            0            0 yes
+2    q2l          f32  3D       83886080            0            0            0            0            0            0            0 yes
+3    q2lb         f32  3D       83886080            0            0            0            0            0            0            0 yes
+4    uf           f32  3D       83886080            0            0            0            0            0            0            0 no
+5    vf           f32  3D       83886080            0            0            0            0            0            0            0 no
+6    smoth        f32  3D       83886080            0            0            0            0            0            0            0 no
+
+result: PASS (0 of 7 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
+time_old_ms: median 4.051 avg 4.057 min 4.039
+time_new_ms: median 4.057 avg 4.060 min 4.050
+time_cuda_ms: median 4.231 avg 4.232 min 4.227
+speedup_new_vs_old (median): 0.999
+speedup_new_vs_cuda (median): 1.043
+SUMMARY kernel=ext_update_turbulane_ status=PASS mismatched_arrays=0 arrays=7 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=4.051 new_median_ms=4.057 cuda_median_ms=4.231 speedup=0.999 speedup_new_vs_cuda=1.043
+Generating '/tmp/nsys-report-f288.qdstrm'
+[1/1] [0%                          ] ext_update_turbulane_.nsys-rep[1/1] [0%                          ] ext_update_turbulane_.nsys-rep[1/1] [=======38%                  ] ext_update_turbulane_.nsys-rep[1/1] [==================76%       ] ext_update_turbulane_.nsys-rep[1/1] [8%                          ] ext_update_turbulane_.nsys-rep[1/1] [7%                          ] ext_update_turbulane_.nsys-rep[1/1] [12%                         ] ext_update_turbulane_.nsys-rep[1/1] [==18%                       ] ext_update_turbulane_.nsys-rep[1/1] [===23%                      ] ext_update_turbulane_.nsys-rep[1/1] [=====29%                    ] ext_update_turbulane_.nsys-rep[1/1] [======35%                   ] ext_update_turbulane_.nsys-rep[1/1] [========40%                 ] ext_update_turbulane_.nsys-rep[1/1] [=========46%                ] ext_update_turbulane_.nsys-rep[1/1] [===========50%              ] ext_update_turbulane_.nsys-rep[1/1] [========================100%] ext_update_turbulane_.nsys-rep[1/1] [========================100%] ext_update_turbulane_.nsys-rep
+Generated:
+    /home/mkozma/mlir_onlab/examples/pom2k/results/gpu_v100_nsys/20261109_v100_2048/rep/ext_update_turbulane_.nsys-rep

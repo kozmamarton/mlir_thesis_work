@@ -1,44 +1,44 @@
 ext_smol_adif_ differential benchmark
-timestamp_utc: 2026-11-09T12:00:47Z
+timestamp_utc: 2026-11-20T09:05:55Z
 target: gpu_v100
-size: 2048x2048x20
+size: 4096x4096x20
 samples: 20
-cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
-gpu_model: Tesla V100S-PCIE-32GB
+cpu_model: Intel(R) Xeon(R) Gold 5118 CPU @ 2.30GHz
+gpu_model: Tesla V100-PCIE-16GB
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_smol_adif/results/diff_gpu_v100/raw/20261109T120047Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_smol_adif/results/diff_gpu_v100/raw/20261120T090555Z.log
 ----------------------------------------------------------------
 kernel: ext_smol_adif_
 target: gpu_v100
-gpu: Tesla V100S-PCIE-32GB (sm_70, device 0)
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
 prefetch: yes
-size: im=2048 jm=2048 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
 compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
 global dti2 = 1.32153535
-global im = 2048
-global imm1 = 2047
-global jm = 2048
-global jmm1 = 2047
+global im = 4096
+global imm1 = 4095
+global jm = 4096
+global jmm1 = 4095
 global kb = 20
 global kbm1 = 19
 
 arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
-0    xmassflux    f32  3D       83886080            0            0            0            0            0            0            0 yes
-1    ymassflux    f32  3D       83886080            0            0            0            0            0            0            0 yes
-2    zwflux       f32  3D       83886080            0            0            0            0            0            0            0 yes
-3    ff           f32  3D       83886080            0            0            0            0            0            0            0 yes
-4    sw           f32  3D       83886080            0            0            0            0            0            0            0 no
-5    fsm          f32  2D        4194304            0            0            0            0            0            0            0 no
-6    aru          f32  3D       83886080            0            0            0            0            0            0            0 no
-7    arv          f32  3D       83886080            0            0            0            0            0            0            0 no
-8    dt           f32  3D       83886080            0            0            0            0            0            0            0 no
-9    dzz          f32  3D       83886080            0            0            0            0            0            0            0 no
+0    xmassflux    f32  3D      335544320            0            0            0            0            0            0            0 yes
+1    ymassflux    f32  3D      335544320            0            0            0            0            0            0            0 yes
+2    zwflux       f32  3D      335544320            0            0            0            0            0            0            0 yes
+3    ff           f32  3D      335544320            0            0            0            0            0            0            0 yes
+4    sw           f32  3D      335544320            0            0            0            0            0            0            0 no
+5    fsm          f32  2D       16777216            0            0            0            0            0            0            0 no
+6    aru          f32  3D      335544320            0            0            0            0            0            0            0 no
+7    arv          f32  3D      335544320            0            0            0            0            0            0            0 no
+8    dt           f32  3D      335544320            0            0            0            0            0            0            0 no
+9    dzz          f32  3D      335544320            0            0            0            0            0            0            0 no
 
 result: PASS (0 of 10 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
-time_old_ms: median 6.949 avg 6.950 min 6.920
-time_new_ms: median 6.990 avg 6.988 min 6.965
-time_cuda_ms: median 6.349 avg 6.349 min 6.337
-speedup_new_vs_old (median): 0.994
-speedup_new_vs_cuda (median): 0.908
-SUMMARY kernel=ext_smol_adif_ status=PASS mismatched_arrays=0 arrays=10 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=6.949 new_median_ms=6.990 cuda_median_ms=6.349 speedup=0.994 speedup_new_vs_cuda=0.908
+time_old_ms: median 27.600 avg 27.622 min 27.513
+time_new_ms: median 28.074 avg 28.091 min 27.930
+time_cuda_ms: median 25.884 avg 25.895 min 25.826
+speedup_new_vs_old (median): 0.983
+speedup_new_vs_cuda (median): 0.922
+SUMMARY kernel=ext_smol_adif_ status=PASS mismatched_arrays=0 arrays=10 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=27.600 new_median_ms=28.074 cuda_median_ms=25.884 speedup=0.983 speedup_new_vs_cuda=0.922

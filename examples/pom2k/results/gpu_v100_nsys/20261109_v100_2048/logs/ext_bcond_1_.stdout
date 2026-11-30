@@ -1,0 +1,29 @@
+kernel: ext_bcond_1_
+target: gpu_v100
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
+prefetch: yes
+size: im=2048 jm=2048 kb=20
+samples: 10
+compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
+global im = 2048
+global imm1 = 2047
+global imm2 = 2046
+global jm = 2048
+global jmm1 = 2047
+global jmm2 = 2046
+
+arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
+0    elf          f32  3D       83886080            0            0            0            0            0            0            0 yes
+1    fsm          f32  2D        4194304            0            0            0            0            0            0            0 no
+
+result: PASS (0 of 2 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
+time_old_ms: median 0.131 avg 0.132 min 0.123
+time_new_ms: median 0.129 avg 0.133 min 0.122
+time_cuda_ms: median 0.084 avg 0.084 min 0.083
+speedup_new_vs_old (median): 1.014
+speedup_new_vs_cuda (median): 0.648
+SUMMARY kernel=ext_bcond_1_ status=PASS mismatched_arrays=0 arrays=2 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=0.131 new_median_ms=0.129 cuda_median_ms=0.084 speedup=1.014 speedup_new_vs_cuda=0.648
+Generating '/tmp/nsys-report-4ec4.qdstrm'
+[1/1] [0%                          ] ext_bcond_1_.nsys-rep[1/1] [0%                          ] ext_bcond_1_.nsys-rep[1/1] [==========47%               ] ext_bcond_1_.nsys-rep[1/1] [5%                          ] ext_bcond_1_.nsys-rep[1/1] [11%                         ] ext_bcond_1_.nsys-rep[1/1] [12%                         ] ext_bcond_1_.nsys-rep[1/1] [=============59%            ] ext_bcond_1_.nsys-rep[1/1] [========================100%] ext_bcond_1_.nsys-rep[1/1] [========================100%] ext_bcond_1_.nsys-rep
+Generated:
+    /home/mkozma/mlir_onlab/examples/pom2k/results/gpu_v100_nsys/20261109_v100_2048/rep/ext_bcond_1_.nsys-rep

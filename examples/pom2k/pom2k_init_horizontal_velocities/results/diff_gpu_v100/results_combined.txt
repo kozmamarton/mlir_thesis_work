@@ -1,32 +1,32 @@
 ext_init_horizontal_velocities_ differential benchmark
-timestamp_utc: 2026-11-09T12:02:28Z
+timestamp_utc: 2026-11-20T09:44:47Z
 target: gpu_v100
-size: 2048x2048x20
+size: 4096x4096x20
 samples: 20
-cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
-gpu_model: Tesla V100S-PCIE-32GB
+cpu_model: Intel(R) Xeon(R) Gold 5118 CPU @ 2.30GHz
+gpu_model: Tesla V100-PCIE-16GB
 status: PASS
-raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_init_horizontal_velocities/results/diff_gpu_v100/raw/20261109T120228Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_init_horizontal_velocities/results/diff_gpu_v100/raw/20261120T094447Z.log
 ----------------------------------------------------------------
 kernel: ext_init_horizontal_velocities_
 target: gpu_v100
-gpu: Tesla V100S-PCIE-32GB (sm_70, device 0)
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
 prefetch: yes
-size: im=2048 jm=2048 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
 compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
-global im = 2048
-global jm = 2048
+global im = 4096
+global jm = 4096
 global kb = 20
 
 arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
-0    uf           f32  3D       83886080            0            0            0            0            0            0            0 yes
-1    vf           f32  3D       83886080            0            0            0            0            0            0            0 yes
+0    uf           f32  3D      335544320            0            0            0            0            0            0            0 yes
+1    vf           f32  3D      335544320            0            0            0            0            0            0            0 yes
 
 result: PASS (0 of 2 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
-time_old_ms: median 1.214 avg 1.213 min 1.204
-time_new_ms: median 1.200 avg 1.201 min 1.195
-time_cuda_ms: median 1.249 avg 1.250 min 1.243
-speedup_new_vs_old (median): 1.011
-speedup_new_vs_cuda (median): 1.041
-SUMMARY kernel=ext_init_horizontal_velocities_ status=PASS mismatched_arrays=0 arrays=2 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=1.214 new_median_ms=1.200 cuda_median_ms=1.249 speedup=1.011 speedup_new_vs_cuda=1.041
+time_old_ms: median 5.353 avg 5.357 min 5.343
+time_new_ms: median 5.335 avg 5.337 min 5.324
+time_cuda_ms: median 5.378 avg 5.377 min 5.365
+speedup_new_vs_old (median): 1.003
+speedup_new_vs_cuda (median): 1.008
+SUMMARY kernel=ext_init_horizontal_velocities_ status=PASS mismatched_arrays=0 arrays=2 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=5.353 new_median_ms=5.335 cuda_median_ms=5.378 speedup=1.003 speedup_new_vs_cuda=1.008

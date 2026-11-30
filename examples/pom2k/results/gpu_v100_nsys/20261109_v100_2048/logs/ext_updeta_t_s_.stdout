@@ -1,0 +1,31 @@
+kernel: ext_updeta_t_s_
+target: gpu_v100
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
+prefetch: yes
+size: im=2048 jm=2048 kb=20
+samples: 10
+compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
+global im = 2048
+global jm = 2048
+global kb = 20
+
+arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
+0    t            f32  3D       83886080            0            0            0            0            0            0            0 yes
+1    tb           f32  3D       83886080            0            0            0            0            0            0            0 yes
+2    s            f32  3D       83886080            0            0            0            0            0            0            0 yes
+3    sb           f32  3D       83886080            0            0            0            0            0            0            0 yes
+4    uf           f32  3D       83886080            0            0            0            0            0            0            0 no
+5    vf           f32  3D       83886080            0            0            0            0            0            0            0 no
+6    smoth        f32  3D       83886080            0            0            0            0            0            0            0 no
+
+result: PASS (0 of 7 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
+time_old_ms: median 4.037 avg 4.041 min 4.033
+time_new_ms: median 4.044 avg 4.047 min 4.041
+time_cuda_ms: median 4.212 avg 4.213 min 4.211
+speedup_new_vs_old (median): 0.998
+speedup_new_vs_cuda (median): 1.042
+SUMMARY kernel=ext_updeta_t_s_ status=PASS mismatched_arrays=0 arrays=7 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=4.037 new_median_ms=4.044 cuda_median_ms=4.212 speedup=0.998 speedup_new_vs_cuda=1.042
+Generating '/tmp/nsys-report-f1b8.qdstrm'
+[1/1] [0%                          ] ext_updeta_t_s_.nsys-rep[1/1] [0%                          ] ext_updeta_t_s_.nsys-rep[1/1] [=======37%                  ] ext_updeta_t_s_.nsys-rep[1/1] [==================75%       ] ext_updeta_t_s_.nsys-rep[1/1] [8%                          ] ext_updeta_t_s_.nsys-rep[1/1] [5%                          ] ext_updeta_t_s_.nsys-rep[1/1] [8%                          ] ext_updeta_t_s_.nsys-rep[1/1] [7%                          ] ext_updeta_t_s_.nsys-rep[1/1] [12%                         ] ext_updeta_t_s_.nsys-rep[1/1] [==18%                       ] ext_updeta_t_s_.nsys-rep[1/1] [===23%                      ] ext_updeta_t_s_.nsys-rep[1/1] [=====29%                    ] ext_updeta_t_s_.nsys-rep[1/1] [======34%                   ] ext_updeta_t_s_.nsys-rep[1/1] [========40%                 ] ext_updeta_t_s_.nsys-rep[1/1] [=========46%                ] ext_updeta_t_s_.nsys-rep[1/1] [===========50%              ] ext_updeta_t_s_.nsys-rep[1/1] [========================100%] ext_updeta_t_s_.nsys-rep[1/1] [========================100%] ext_updeta_t_s_.nsys-rep
+Generated:
+    /home/mkozma/mlir_onlab/examples/pom2k/results/gpu_v100_nsys/20261109_v100_2048/rep/ext_updeta_t_s_.nsys-rep

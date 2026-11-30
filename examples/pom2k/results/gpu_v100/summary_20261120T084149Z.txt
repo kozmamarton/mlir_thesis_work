@@ -1,0 +1,47 @@
+pom2k differential benchmarks (old = without custom fusion pass, new = with it, cuda = native CUDA reference)
+generated_at_utc: 2026-11-20T12:03:13Z
+target: gpu_v100
+size: 4096x4096x20
+samples: 20
+cpu_model: Intel(R) Xeon(R) Gold 5118 CPU @ 2.30GHz
+gpu_model: Tesla V100-PCIE-16GB
+logs: /home/mkozma/mlir_onlab/examples/pom2k/results/gpu_v100/logs_20261120T084149Z
+
+kernel                             status         mismatched old_median_ms new_median_ms cuda_median_ms  speedup speedup_vs_cuda
+ext_advq_                          PASS           0              3497.359     3462.900     3503.911    1.010         1.012
+ext_aam_                           PASS           0                 9.846        9.821        7.702    1.003         0.784
+ext_advv_                          PASS           0                31.874       27.793       28.416    1.147         1.022
+ext_etf_update_                    PASS           0                 0.018        0.018        0.019    1.004         1.028
+ext_smol_adif_                     PASS           0                27.600       28.074       25.884    0.983         0.922
+ext_add_ad_2d_                     PASS           0                 0.502        0.501        0.493    1.001         0.984
+ext_apply_filter_                  CRASH(rc=137)  NA                   NA           NA           NA       NA            NA
+ext_final_internal_update_         PASS           0                 1.293        1.268        1.224    1.020         0.965
+ext_time_internal_forward_         PASS           0                 0.752        0.714        0.711    1.053         0.997
+ext_adjust_u_v_                    PASS           0                16.964       17.053       16.869    0.995         0.989
+ext_baropg_                        PASS           0                39.069       38.691       38.556    1.010         0.997
+ext_flux_update_                   PASS           0                 0.629        0.629        0.617    1.001         0.981
+ext_uaf_                           PASS           0                 1.912        1.490        1.883    1.284         1.264
+ext_advave_                        PASS           0               229.237      219.595      255.097    1.044         1.162
+ext_bcond_1_                       PASS           0                 0.304        0.298        0.262    1.020         0.880
+ext_init_horizontal_velocities_    PASS           0                 5.353        5.335        5.378    1.003         1.008
+ext_update_turbulane_              PASS           0                16.121       16.120       17.073    1.000         1.059
+ext_bcond_2_                       PASS           0                66.206       66.226       75.796    1.000         1.145
+ext_init_internal_                 NO_FUNCTION    -                     -            -            -        -             -
+ext_update_u_v_                    PASS           0                21.295       21.295       21.188    1.000         0.995
+ext_bcond_3_                       PASS           0                 8.279        8.258        8.199    1.003         0.993
+ext_profq_                         NO_FUNCTION    -                     -            -            -        -             -
+ext_updeta_t_s_                    PASS           0                16.133       16.127       17.079    1.000         1.059
+ext_advt1_                         PASS           0              5257.069     5251.672     5893.281    1.001         1.122
+ext_bcond_5_                       PASS           0                 4.002        3.994        3.983    1.002         0.997
+ext_proft_                         PASS           0               882.661      881.318      848.741    1.002         0.963
+ext_vaf_                           PASS           0                 1.886        1.469        1.852    1.284         1.261
+ext_dens_                          PASS           0                 9.037        9.050        7.797    0.999         0.862
+ext_profu_                         PASS           0               101.095      103.651      101.673    0.975         0.981
+ext_vert_avgs_                     PASS           0                12.763       12.718       13.122    1.004         1.032
+ext_advu_                          PASS           0              4367.227     4357.431     4979.404    1.002         1.143
+ext_elf_update_                    PASS           0                 0.552        0.565        0.531    0.977         0.940
+ext_profv_                         PASS           0                27.771       27.623       27.258    1.005         0.987
+
+PASS: 30
+FAIL: 0
+OTHER: 3

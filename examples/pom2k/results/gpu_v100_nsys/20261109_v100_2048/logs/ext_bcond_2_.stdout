@@ -1,0 +1,47 @@
+kernel: ext_bcond_2_
+target: gpu_v100
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
+prefetch: yes
+size: im=2048 jm=2048 kb=20
+samples: 10
+compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
+global grav = 0.580879629
+global im = 2048
+global imm1 = 2047
+global imm2 = 2046
+global jm = 2048
+global jmm1 = 2047
+global jmm2 = 2046
+
+arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
+0    uaf          f32  3D       83886080            0            0            0            0            0            0            0 yes
+1    vaf          f32  3D       83886080            0            0            0            0            0            0            0 yes
+2    uabe         f32  3D       83886080            0            0            0            0            0            0            0 no
+3    uabw         f32  3D       83886080            0            0            0            0            0            0            0 no
+4    vabn         f32  3D       83886080            0            0            0            0            0            0            0 no
+5    vabs         f32  3D       83886080            0            0            0            0            0            0            0 no
+6    h            f32  3D       83886080            0            0            0            0            0            0            0 no
+7    el           f32  3D       83886080            0            0            0            0            0            0            0 no
+8    ele          f32  3D       83886080            0            0            0            0            0            0            0 no
+9    elw          f32  3D       83886080            0            0            0            0            0            0            0 no
+10   eln          f32  3D       83886080            0            0            0            0            0            0            0 no
+11   els          f32  3D       83886080            0            0            0            0            0            0            0 no
+12   dum          f32  2D        4194304            0            0            0            0            0            0            0 no
+13   dvm          f32  2D        4194304            0            0            0            0            0            0            0 no
+14   ramp         f32  3D       83886080            0            0            0            0            0            0            0 no
+15   rfe          f32  3D       83886080            0            0            0            0            0            0            0 no
+16   rfw          f32  3D       83886080            0            0            0            0            0            0            0 no
+17   rfn          f32  3D       83886080            0            0            0            0            0            0            0 no
+18   rfs          f32  3D       83886080            0            0            0            0            0            0            0 no
+
+result: PASS (0 of 19 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
+time_old_ms: median 0.276 avg 0.295 min 0.234
+time_new_ms: median 0.276 avg 0.305 min 0.243
+time_cuda_ms: median 0.179 avg 0.195 min 0.159
+speedup_new_vs_old (median): 1.002
+speedup_new_vs_cuda (median): 0.648
+SUMMARY kernel=ext_bcond_2_ status=PASS mismatched_arrays=0 arrays=19 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=0.276 new_median_ms=0.276 cuda_median_ms=0.179 speedup=1.002 speedup_new_vs_cuda=0.648
+Generating '/tmp/nsys-report-0d05.qdstrm'
+[1/1] [0%                          ] ext_bcond_2_.nsys-rep[1/1] [0%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [=16%                        ] ext_bcond_2_.nsys-rep[1/1] [5%                          ] ext_bcond_2_.nsys-rep[1/1] [5%                          ] ext_bcond_2_.nsys-rep[1/1] [6%                          ] ext_bcond_2_.nsys-rep[1/1] [7%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [6%                          ] ext_bcond_2_.nsys-rep[1/1] [7%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [10%                         ] ext_bcond_2_.nsys-rep[1/1] [11%                         ] ext_bcond_2_.nsys-rep[1/1] [12%                         ] ext_bcond_2_.nsys-rep[1/1] [13%                         ] ext_bcond_2_.nsys-rep[1/1] [14%                         ] ext_bcond_2_.nsys-rep[1/1] [=15%                        ] ext_bcond_2_.nsys-rep[1/1] [12%                         ] ext_bcond_2_.nsys-rep[1/1] [10%                         ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [7%                          ] ext_bcond_2_.nsys-rep[1/1] [6%                          ] ext_bcond_2_.nsys-rep[1/1] [12%                         ] ext_bcond_2_.nsys-rep[1/1] [11%                         ] ext_bcond_2_.nsys-rep[1/1] [10%                         ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [7%                          ] ext_bcond_2_.nsys-rep[1/1] [10%                         ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [10%                         ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [10%                         ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [8%                          ] ext_bcond_2_.nsys-rep[1/1] [9%                          ] ext_bcond_2_.nsys-rep[1/1] [10%                         ] ext_bcond_2_.nsys-rep[1/1] [11%                         ] ext_bcond_2_.nsys-rep[1/1] [13%                         ] ext_bcond_2_.nsys-rep[1/1] [14%                         ] ext_bcond_2_.nsys-rep[1/1] [=15%                        ] ext_bcond_2_.nsys-rep[1/1] [=16%                        ] ext_bcond_2_.nsys-rep[1/1] [=17%                        ] ext_bcond_2_.nsys-rep[1/1] [==18%                       ] ext_bcond_2_.nsys-rep[1/1] [==19%                       ] ext_bcond_2_.nsys-rep[1/1] [==20%                       ] ext_bcond_2_.nsys-rep[1/1] [==21%                       ] ext_bcond_2_.nsys-rep[1/1] [===22%                      ] ext_bcond_2_.nsys-rep[1/1] [===23%                      ] ext_bcond_2_.nsys-rep[1/1] [===24%                      ] ext_bcond_2_.nsys-rep[1/1] [====26%                     ] ext_bcond_2_.nsys-rep[1/1] [====27%                     ] ext_bcond_2_.nsys-rep[1/1] [====28%                     ] ext_bcond_2_.nsys-rep[1/1] [=====29%                    ] ext_bcond_2_.nsys-rep[1/1] [=====30%                    ] ext_bcond_2_.nsys-rep[1/1] [=====31%                    ] ext_bcond_2_.nsys-rep[1/1] [=====32%                    ] ext_bcond_2_.nsys-rep[1/1] [======33%                   ] ext_bcond_2_.nsys-rep[1/1] [======34%                   ] ext_bcond_2_.nsys-rep[1/1] [======35%                   ] ext_bcond_2_.nsys-rep[1/1] [=======36%                  ] ext_bcond_2_.nsys-rep[1/1] [=======37%                  ] ext_bcond_2_.nsys-rep[1/1] [=======38%                  ] ext_bcond_2_.nsys-rep[1/1] [========40%                 ] ext_bcond_2_.nsys-rep[1/1] [========41%                 ] ext_bcond_2_.nsys-rep[1/1] [========42%                 ] ext_bcond_2_.nsys-rep[1/1] [=========43%                ] ext_bcond_2_.nsys-rep[1/1] [=========44%                ] ext_bcond_2_.nsys-rep[1/1] [=========45%                ] ext_bcond_2_.nsys-rep[1/1] [=========46%                ] ext_bcond_2_.nsys-rep[1/1] [==========47%               ] ext_bcond_2_.nsys-rep[1/1] [==========48%               ] ext_bcond_2_.nsys-rep[1/1] [==========49%               ] ext_bcond_2_.nsys-rep[1/1] [===========50%              ] ext_bcond_2_.nsys-rep[1/1] [========================100%] ext_bcond_2_.nsys-rep[1/1] [========================100%] ext_bcond_2_.nsys-rep
+Generated:
+    /home/mkozma/mlir_onlab/examples/pom2k/results/gpu_v100_nsys/20261109_v100_2048/rep/ext_bcond_2_.nsys-rep

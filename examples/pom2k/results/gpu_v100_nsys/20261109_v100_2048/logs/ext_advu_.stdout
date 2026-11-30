@@ -1,0 +1,47 @@
+kernel: ext_advu_
+target: gpu_v100
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
+prefetch: yes
+size: im=2048 jm=2048 kb=20
+samples: 10
+compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
+global dti2 = 1.32153535
+global grav = 0.580879629
+global im = 2048
+global imm1 = 2047
+global jm = 2048
+global jmm1 = 2047
+global kb = 20
+global kbm1 = 19
+
+arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
+0    u            f32  3D       83886080            0            0            0            0            0            0            0 no
+1    uf           f32  3D       83886080            0            0            0            0            0            0            0 yes
+2    ub           f32  3D       83886080            0            0            0            0            0            0            0 no
+3    v            f32  3D       83886080            0            0            0            0            0            0            0 no
+4    w            f32  3D       83886080            0            0            0            0            0            0            0 no
+5    advx         f32  3D       83886080            0            0            0            0            0            0            0 no
+6    aru          f32  2D        4194304            0            0            0            0            0            0            0 no
+7    dy           f32  3D       83886080            0            0            0            0            0            0            0 no
+8    dz           f32  3D       83886080            0            0            0            0            0            0            0 no
+9    cor          f32  3D       83886080            0            0            0            0            0            0            0 no
+10   dt           f32  3D       83886080            0            0            0            0            0            0            0 no
+11   egf          f32  3D       83886080            0            0            0            0            0            0            0 no
+12   egb          f32  3D       83886080            0            0            0            0            0            0            0 no
+13   e_atmos      f32  3D       83886080            0            0            0            0            0            0            0 no
+14   drhox        f32  3D       83886080            0            0            0            0            0            0            0 no
+15   h            f32  3D       83886080            0            0            0            0            0            0            0 no
+16   etf          f32  3D       83886080            0            0            0            0            0            0            0 no
+17   etb          f32  3D       83886080            0            0            0            0            0            0            0 no
+
+result: PASS (0 of 18 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
+time_old_ms: median 7.786 avg 7.800 min 7.699
+time_new_ms: median 6.853 avg 6.864 min 6.788
+time_cuda_ms: median 7.215 avg 7.209 min 7.144
+speedup_new_vs_old (median): 1.136
+speedup_new_vs_cuda (median): 1.053
+SUMMARY kernel=ext_advu_ status=PASS mismatched_arrays=0 arrays=18 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=7.786 new_median_ms=6.853 cuda_median_ms=7.215 speedup=1.136 speedup_new_vs_cuda=1.053
+Generating '/tmp/nsys-report-4345.qdstrm'
+[1/1] [0%                          ] ext_advu_.nsys-rep[1/1] [0%                          ] ext_advu_.nsys-rep[1/1] [8%                          ] ext_advu_.nsys-rep[1/1] [=16%                        ] ext_advu_.nsys-rep[1/1] [5%                          ] ext_advu_.nsys-rep[1/1] [5%                          ] ext_advu_.nsys-rep[1/1] [6%                          ] ext_advu_.nsys-rep[1/1] [7%                          ] ext_advu_.nsys-rep[1/1] [8%                          ] ext_advu_.nsys-rep[1/1] [6%                          ] ext_advu_.nsys-rep[1/1] [7%                          ] ext_advu_.nsys-rep[1/1] [8%                          ] ext_advu_.nsys-rep[1/1] [9%                          ] ext_advu_.nsys-rep[1/1] [10%                         ] ext_advu_.nsys-rep[1/1] [11%                         ] ext_advu_.nsys-rep[1/1] [12%                         ] ext_advu_.nsys-rep[1/1] [9%                          ] ext_advu_.nsys-rep[1/1] [8%                          ] ext_advu_.nsys-rep[1/1] [7%                          ] ext_advu_.nsys-rep[1/1] [6%                          ] ext_advu_.nsys-rep[1/1] [5%                          ] ext_advu_.nsys-rep[1/1] [11%                         ] ext_advu_.nsys-rep[1/1] [10%                         ] ext_advu_.nsys-rep[1/1] [9%                          ] ext_advu_.nsys-rep[1/1] [8%                          ] ext_advu_.nsys-rep[1/1] [7%                          ] ext_advu_.nsys-rep[1/1] [6%                          ] ext_advu_.nsys-rep[1/1] [10%                         ] ext_advu_.nsys-rep[1/1] [9%                          ] ext_advu_.nsys-rep[1/1] [8%                          ] ext_advu_.nsys-rep[1/1] [7%                          ] ext_advu_.nsys-rep[1/1] [10%                         ] ext_advu_.nsys-rep[1/1] [9%                          ] ext_advu_.nsys-rep[1/1] [8%                          ] ext_advu_.nsys-rep[1/1] [7%                          ] ext_advu_.nsys-rep[1/1] [9%                          ] ext_advu_.nsys-rep[1/1] [10%                         ] ext_advu_.nsys-rep[1/1] [12%                         ] ext_advu_.nsys-rep[1/1] [14%                         ] ext_advu_.nsys-rep[1/1] [=16%                        ] ext_advu_.nsys-rep[1/1] [=17%                        ] ext_advu_.nsys-rep[1/1] [==19%                       ] ext_advu_.nsys-rep[1/1] [==21%                       ] ext_advu_.nsys-rep[1/1] [===23%                      ] ext_advu_.nsys-rep[1/1] [====25%                     ] ext_advu_.nsys-rep[1/1] [====26%                     ] ext_advu_.nsys-rep[1/1] [====28%                     ] ext_advu_.nsys-rep[1/1] [=====30%                    ] ext_advu_.nsys-rep[1/1] [=====32%                    ] ext_advu_.nsys-rep[1/1] [======33%                   ] ext_advu_.nsys-rep[1/1] [======35%                   ] ext_advu_.nsys-rep[1/1] [=======37%                  ] ext_advu_.nsys-rep[1/1] [=======39%                  ] ext_advu_.nsys-rep[1/1] [========41%                 ] ext_advu_.nsys-rep[1/1] [========42%                 ] ext_advu_.nsys-rep[1/1] [=========44%                ] ext_advu_.nsys-rep[1/1] [=========46%                ] ext_advu_.nsys-rep[1/1] [==========48%               ] ext_advu_.nsys-rep[1/1] [==========49%               ] ext_advu_.nsys-rep[1/1] [===========51%              ] ext_advu_.nsys-rep[1/1] [========================100%] ext_advu_.nsys-rep[1/1] [========================100%] ext_advu_.nsys-rep
+Generated:
+    /home/mkozma/mlir_onlab/examples/pom2k/results/gpu_v100_nsys/20261109_v100_2048/rep/ext_advu_.nsys-rep

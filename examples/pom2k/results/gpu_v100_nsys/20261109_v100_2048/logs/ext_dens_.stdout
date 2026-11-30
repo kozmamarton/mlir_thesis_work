@@ -1,0 +1,34 @@
+kernel: ext_dens_
+target: gpu_v100
+gpu: Tesla V100-PCIE-16GB (sm_70, device 0)
+prefetch: yes
+size: im=2048 jm=2048 kb=20
+samples: 10
+compare: old/new bitwise, */cuda rtol=1e-05 atol=1e-06
+global grav = 0.580879629
+global im = 2048
+global jm = 2048
+global kbm1 = 19
+global rhoref = 1.44663072
+
+arg  name         type ext      elements   mm_old_new  mm_old_cuda  mm_new_cuda tol_old_cuda tol_new_cuda      max_abs      max_rel written
+0    si           f32  3D       83886080            0            0            0            0            0            0            0 no
+1    ti           f32  3D       83886080            0            0            0            0            0            0            0 no
+2    rhoo         f32  3D       83886080            0            0            0            0            0            0            0 yes
+3    h            f32  2D        4194304            0            0            0            0            0            0            0 no
+4    fsm          f32  2D        4194304            0            0            0            0            0            0            0 no
+5    zz           f32  3D       83886080            0            0            0            0            0            0            0 no
+6    tbias        f32  3D       83886080            0            0            0            0            0            0            0 no
+7    sbias        f32  3D       83886080            0            0            0            0            0            0            0 no
+
+result: PASS (0 of 8 arrays fail; old/new 0, old/cuda 0, new/cuda 0)
+time_old_ms: median 2.228 avg 2.232 min 2.222
+time_new_ms: median 2.224 avg 2.225 min 2.218
+time_cuda_ms: median 1.911 avg 1.911 min 1.908
+speedup_new_vs_old (median): 1.002
+speedup_new_vs_cuda (median): 0.859
+SUMMARY kernel=ext_dens_ status=PASS mismatched_arrays=0 arrays=8 mm_old_new=0 mm_old_cuda=0 mm_new_cuda=0 old_median_ms=2.228 new_median_ms=2.224 cuda_median_ms=1.911 speedup=1.002 speedup_new_vs_cuda=0.859
+Generating '/tmp/nsys-report-7cc9.qdstrm'
+[1/1] [0%                          ] ext_dens_.nsys-rep[1/1] [0%                          ] ext_dens_.nsys-rep[1/1] [========40%                 ] ext_dens_.nsys-rep[1/1] [===================80%      ] ext_dens_.nsys-rep[1/1] [8%                          ] ext_dens_.nsys-rep[1/1] [=17%                        ] ext_dens_.nsys-rep[1/1] [=====31%                    ] ext_dens_.nsys-rep[1/1] [=========45%                ] ext_dens_.nsys-rep[1/1] [===========52%              ] ext_dens_.nsys-rep[1/1] [========================100%] ext_dens_.nsys-rep[1/1] [========================100%] ext_dens_.nsys-rep
+Generated:
+    /home/mkozma/mlir_onlab/examples/pom2k/results/gpu_v100_nsys/20261109_v100_2048/rep/ext_dens_.nsys-rep
