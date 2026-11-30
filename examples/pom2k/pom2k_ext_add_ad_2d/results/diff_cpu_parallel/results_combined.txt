@@ -1,28 +1,44 @@
 ext_add_ad_2d_ differential benchmark
-timestamp_utc: 2026-11-20T18:16:32Z
+timestamp_utc: 2026-11-30T20:33:07Z
 target: cpu_parallel
-size: 1024x1024x20
+size: 4096x4096x20
 samples: 20
-cpu_model: AMD Ryzen 7 9700X 8-Core Processor
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_ext_add_ad_2d/results/diff_cpu_parallel/raw/20261120T181632Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_ext_add_ad_2d/results/diff_cpu_parallel/raw/20261130T203307Z.log
 ----------------------------------------------------------------
 kernel: ext_add_ad_2d_
 target: cpu_parallel
-size: im=1024 jm=1024 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
-threads: 16
-global im = 1024
-global jm = 1024
+threads: 64
+global im = 4096
+global jm = 4096
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    adx2d        f32  2D        1048576            0            0            0 yes
-1    ady2d        f32  2D        1048576            0            0            0 yes
-2    advua        f32  2D        1048576            0            0            0 no
-3    advva        f32  2D        1048576            0            0            0 no
+0    adx2d        f32  2D       16777216            0            0            0 yes
+1    ady2d        f32  2D       16777216            0            0            0 yes
+2    advua        f32  2D       16777216            0            0            0 no
+3    advva        f32  2D       16777216            0            0            0 no
 
 result: PASS (0 of 4 arrays differ)
-time_old_ms: median 0.633 avg 1.896 min 0.263
-time_new_ms: median 0.941 avg 1.485 min 0.263
-speedup_new_vs_old (median): 0.673
-SUMMARY kernel=ext_add_ad_2d_ status=PASS mismatched_arrays=0 arrays=4 old_median_ms=0.633 new_median_ms=0.941 speedup=0.673
+SAMPLES_MS variant=old 6.104682 6.372986 5.955247 6.409598 5.920565 6.370672 5.957827 6.387578 6.039062 6.403757 6.050113 4.497988 4.322240 4.527527 4.331298 6.606940 6.021749 4.524140 4.362579 4.572932
+SAMPLES_MS variant=new 5.206519 4.901084 5.421495 4.921623 5.516496 4.869875 5.493659 4.971506 5.470930 4.933583 4.076794 3.784181 4.047236 3.775478 4.077720 3.782771 5.487603 4.808921 4.116851 3.835367
+time_old_ms: median 5.990 avg 5.587 min 4.322
+time_new_ms: median 4.885 avg 4.675 min 3.775
+speedup_new_vs_old (median): 1.226
+SUMMARY kernel=ext_add_ad_2d_ status=PASS mismatched_arrays=0 arrays=4 old_median_ms=5.990 new_median_ms=4.885 speedup=1.226
+----------------------------------------------------------------
+Timing statistics (ms)
+variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
+old        20     111.739      5.587      0.878   15.72      5.176      5.998      4.322      4.527      5.990      6.371      6.607    0
+new        20      93.500      4.675      0.663   14.19      4.365      4.985      3.775      4.069      4.885      5.260      5.516    0
+
+comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
+new_vs_old       1.226    0.933     1.482      1.195      0.912
+
+Notes: total = sum of all samples; std = sample standard deviation (n-1);
+cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;
+outl = Tukey outliers (outside Q1 - 1.5 IQR .. Q3 + 1.5 IQR).
+A_vs_B: speedup of A over B = time(B) / time(A), > 1 means A is faster;
+spdup_med ci95 = percentile bootstrap (2000 resamples); diff_ms = mean(B) - mean(A).

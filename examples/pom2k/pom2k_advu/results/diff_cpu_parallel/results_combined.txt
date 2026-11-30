@@ -1,48 +1,64 @@
 ext_advu_ differential benchmark
-timestamp_utc: 2026-11-20T18:17:49Z
+timestamp_utc: 2026-11-30T20:39:50Z
 target: cpu_parallel
-size: 1024x1024x20
+size: 4096x4096x20
 samples: 20
-cpu_model: AMD Ryzen 7 9700X 8-Core Processor
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_advu/results/diff_cpu_parallel/raw/20261120T181749Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_advu/results/diff_cpu_parallel/raw/20261130T203950Z.log
 ----------------------------------------------------------------
 kernel: ext_advu_
 target: cpu_parallel
-size: im=1024 jm=1024 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
-threads: 16
+threads: 64
 global dti2 = 1.32153535
 global grav = 0.580879629
-global im = 1024
-global imm1 = 1023
-global jm = 1024
-global jmm1 = 1023
+global im = 4096
+global imm1 = 4095
+global jm = 4096
+global jmm1 = 4095
 global kb = 20
 global kbm1 = 19
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    u            f32  3D       20971520            0            0            0 no
-1    uf           f32  3D       20971520            0            0            0 yes
-2    ub           f32  3D       20971520            0            0            0 no
-3    v            f32  3D       20971520            0            0            0 no
-4    w            f32  3D       20971520            0            0            0 no
-5    advx         f32  3D       20971520            0            0            0 no
-6    aru          f32  2D        1048576            0            0            0 no
-7    dy           f32  3D       20971520            0            0            0 no
-8    dz           f32  3D       20971520            0            0            0 no
-9    cor          f32  3D       20971520            0            0            0 no
-10   dt           f32  3D       20971520            0            0            0 no
-11   egf          f32  3D       20971520            0            0            0 no
-12   egb          f32  3D       20971520            0            0            0 no
-13   e_atmos      f32  3D       20971520            0            0            0 no
-14   drhox        f32  3D       20971520            0            0            0 no
-15   h            f32  3D       20971520            0            0            0 no
-16   etf          f32  3D       20971520            0            0            0 no
-17   etb          f32  3D       20971520            0            0            0 no
+0    u            f32  3D      335544320            0            0            0 no
+1    uf           f32  3D      335544320            0            0            0 yes
+2    ub           f32  3D      335544320            0            0            0 no
+3    v            f32  3D      335544320            0            0            0 no
+4    w            f32  3D      335544320            0            0            0 no
+5    advx         f32  3D      335544320            0            0            0 no
+6    aru          f32  2D       16777216            0            0            0 no
+7    dy           f32  3D      335544320            0            0            0 no
+8    dz           f32  3D      335544320            0            0            0 no
+9    cor          f32  3D      335544320            0            0            0 no
+10   dt           f32  3D      335544320            0            0            0 no
+11   egf          f32  3D      335544320            0            0            0 no
+12   egb          f32  3D      335544320            0            0            0 no
+13   e_atmos      f32  3D      335544320            0            0            0 no
+14   drhox        f32  3D      335544320            0            0            0 no
+15   h            f32  3D      335544320            0            0            0 no
+16   etf          f32  3D      335544320            0            0            0 no
+17   etb          f32  3D      335544320            0            0            0 no
 
 result: PASS (0 of 18 arrays differ)
-time_old_ms: median 69.701 avg 89.602 min 50.445
-time_new_ms: median 102.540 avg 112.356 min 62.297
-speedup_new_vs_old (median): 0.680
-SUMMARY kernel=ext_advu_ status=PASS mismatched_arrays=0 arrays=18 old_median_ms=69.701 new_median_ms=102.540 speedup=0.680
+SAMPLES_MS variant=old 368.585648 396.363369 400.302306 390.286695 388.458446 386.783572 386.943935 429.747596 521.714536 411.900169 433.626008 436.924299 444.756111 468.432102 501.471808 399.772449 402.903212 417.319328 404.320717 398.307279
+SAMPLES_MS variant=new 379.326016 388.057584 392.527072 392.507324 391.686413 394.856705 392.708620 394.359874 395.041806 390.676012 399.066150 410.881237 394.351005 482.295764 406.343796 395.733446 622.893281 415.217193 372.675210 363.591643
+time_old_ms: median 403.612 avg 419.446 min 368.586
+time_new_ms: median 394.355 avg 408.740 min 363.592
+speedup_new_vs_old (median): 1.023
+SUMMARY kernel=ext_advu_ status=PASS mismatched_arrays=0 arrays=18 old_median_ms=403.612 new_median_ms=394.355 speedup=1.023
+----------------------------------------------------------------
+Timing statistics (ms)
+variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
+old        20    8388.920    419.446     39.509    9.42    400.955    437.937    368.586    394.844    403.612    434.451    521.715    2
+new        20    8174.796    408.740     55.447   13.57    382.790    434.690    363.592    391.434    394.355    400.886    622.893    5
+
+comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
+new_vs_old       1.023    1.004     1.097      1.026     10.706
+
+Notes: total = sum of all samples; std = sample standard deviation (n-1);
+cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;
+outl = Tukey outliers (outside Q1 - 1.5 IQR .. Q3 + 1.5 IQR).
+A_vs_B: speedup of A over B = time(B) / time(A), > 1 means A is faster;
+spdup_med ci95 = percentile bootstrap (2000 resamples); diff_ms = mean(B) - mean(A).

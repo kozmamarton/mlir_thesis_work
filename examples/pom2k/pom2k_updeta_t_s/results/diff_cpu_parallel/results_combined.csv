@@ -1,2 +1,2 @@
 timestamp,kernel,target,size,samples,cpu_model,status,mismatched_arrays,old_median_ms,new_median_ms,speedup,raw_output_file
-"2026-11-20T18:17:15Z","ext_updeta_t_s_","cpu_parallel","1024x1024x20","20","AMD Ryzen 7 9700X 8-Core Processor","PASS","0","20.123","19.983","1.007","/home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_updeta_t_s/results/diff_cpu_parallel/raw/20261120T181715Z.log"
+"2026-11-30T20:36:45Z","ext_updeta_t_s_","cpu_parallel","4096x4096x20","20","Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz","PASS","0","112.004","115.766","0.968","/home/mkozma/mlir_onlab/examples/pom2k/pom2k_updeta_t_s/results/diff_cpu_parallel/raw/20261130T203645Z.log"

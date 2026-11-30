@@ -1,44 +1,60 @@
 ext_uaf_ differential benchmark
-timestamp_utc: 2026-11-20T18:16:53Z
+timestamp_utc: 2026-11-30T20:34:54Z
 target: cpu_parallel
-size: 1024x1024x20
+size: 4096x4096x20
 samples: 20
-cpu_model: AMD Ryzen 7 9700X 8-Core Processor
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_uaf/results/diff_cpu_parallel/raw/20261120T181653Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_uaf/results/diff_cpu_parallel/raw/20261130T203454Z.log
 ----------------------------------------------------------------
 kernel: ext_uaf_
 target: cpu_parallel
-size: im=1024 jm=1024 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
-threads: 16
+threads: 64
 global alpha = 1.25256276
 global dte = 1.15305448
 global grav = 0.580879629
-global im = 1024
-global jmm1 = 1023
+global im = 4096
+global jmm1 = 4095
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    uaf          f32  2D        1048576            0            0            0 yes
-1    adx2d        f32  2D        1048576            0            0            0 no
-2    advua        f32  2D        1048576            0            0            0 no
-3    aru          f32  2D        1048576            0            0            0 no
-4    cor          f32  3D       20971520            0            0            0 no
-5    d            f32  3D       20971520            0            0            0 no
-6    va           f32  3D       20971520            0            0            0 no
-7    dy           f32  3D       20971520            0            0            0 no
-8    el           f32  3D       20971520            0            0            0 no
-9    elb          f32  3D       20971520            0            0            0 no
-10   elf          f32  3D       20971520            0            0            0 no
-11   e_atmos      f32  3D       20971520            0            0            0 no
-12   drx2d        f32  2D        1048576            0            0            0 no
-13   wusurf       f32  2D        1048576            0            0            0 no
-14   wubot        f32  2D        1048576            0            0            0 no
-15   h            f32  3D       20971520            0            0            0 no
-16   uab          f32  2D        1048576            0            0            0 no
+0    uaf          f32  2D       16777216            0            0            0 yes
+1    adx2d        f32  2D       16777216            0            0            0 no
+2    advua        f32  2D       16777216            0            0            0 no
+3    aru          f32  2D       16777216            0            0            0 no
+4    cor          f32  3D      335544320            0            0            0 no
+5    d            f32  3D      335544320            0            0            0 no
+6    va           f32  3D      335544320            0            0            0 no
+7    dy           f32  3D      335544320            0            0            0 no
+8    el           f32  3D      335544320            0            0            0 no
+9    elb          f32  3D      335544320            0            0            0 no
+10   elf          f32  3D      335544320            0            0            0 no
+11   e_atmos      f32  3D      335544320            0            0            0 no
+12   drx2d        f32  2D       16777216            0            0            0 no
+13   wusurf       f32  2D       16777216            0            0            0 no
+14   wubot        f32  2D       16777216            0            0            0 no
+15   h            f32  3D      335544320            0            0            0 no
+16   uab          f32  2D       16777216            0            0            0 no
 
 result: PASS (0 of 17 arrays differ)
-time_old_ms: median 2.367 avg 3.442 min 1.388
-time_new_ms: median 2.146 avg 2.971 min 1.854
-speedup_new_vs_old (median): 1.103
-SUMMARY kernel=ext_uaf_ status=PASS mismatched_arrays=0 arrays=17 old_median_ms=2.367 new_median_ms=2.146 speedup=1.103
+SAMPLES_MS variant=old 14.693118 14.081821 14.371928 14.166648 14.236990 14.565945 13.975405 14.332750 14.111763 14.163560 14.082066 14.196797 14.221485 14.157031 14.287615 14.257849 14.473134 14.310378 14.137669 14.168369
+SAMPLES_MS variant=new 11.165492 11.029602 11.031034 10.996622 10.980141 10.922838 11.125324 10.905823 11.017375 10.989150 11.011525 11.006968 11.246659 10.953838 10.993430 10.975232 17.907963 10.981873 10.992548 10.913551
+time_old_ms: median 14.209 avg 14.250 min 13.975
+time_new_ms: median 10.995 avg 11.357 min 10.906
+speedup_new_vs_old (median): 1.292
+SUMMARY kernel=ext_uaf_ status=PASS mismatched_arrays=0 arrays=17 old_median_ms=14.209 new_median_ms=10.995 speedup=1.292
+----------------------------------------------------------------
+Timing statistics (ms)
+variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
+old        20     284.992     14.250      0.173    1.22     14.169     14.331     13.975     14.152     14.209     14.316     14.693    2
+new        20     227.147     11.357      1.544   13.60     10.635     12.080     10.906     10.979     10.995     11.030     17.908    4
+
+comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
+new_vs_old       1.292    1.286     1.301      1.255      2.892
+
+Notes: total = sum of all samples; std = sample standard deviation (n-1);
+cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;
+outl = Tukey outliers (outside Q1 - 1.5 IQR .. Q3 + 1.5 IQR).
+A_vs_B: speedup of A over B = time(B) / time(A), > 1 means A is faster;
+spdup_med ci95 = percentile bootstrap (2000 resamples); diff_ms = mean(B) - mean(A).

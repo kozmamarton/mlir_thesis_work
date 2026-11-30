@@ -1,0 +1,2 @@
+kernel,target,size,status,comparison,faster,baseline,speedup_median,speedup_median_ci95_low,speedup_median_ci95_high,speedup_mean,mean_diff_ms
+ext_profu_,cpu_parallel,4096x4096x20,PASS,new_vs_old,new,old,0.980191882,0.888516143,1.01800722,0.966923879,-41.1919866

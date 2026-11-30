@@ -1,31 +1,47 @@
 ext_flux_update_ differential benchmark
-timestamp_utc: 2026-11-20T18:16:52Z
+timestamp_utc: 2026-11-30T20:34:51Z
 target: cpu_parallel
-size: 1024x1024x20
+size: 4096x4096x20
 samples: 20
-cpu_model: AMD Ryzen 7 9700X 8-Core Processor
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_flux_update/results/diff_cpu_parallel/raw/20261120T181652Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_flux_update/results/diff_cpu_parallel/raw/20261130T203451Z.log
 ----------------------------------------------------------------
 kernel: ext_flux_update_
 target: cpu_parallel
-size: im=1024 jm=1024 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
-threads: 16
-global im = 1024
-global jm = 1024
+threads: 64
+global im = 4096
+global jm = 4096
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    fluxua       f32  2D        1048576            0            0            0 yes
-1    fluxva       f32  2D        1048576            0            0            0 yes
-2    d            f32  3D       20971520            0            0            0 no
-3    dy           f32  3D       20971520            0            0            0 no
-4    dx           f32  2D        1048576            0            0            0 no
-5    ua           f32  2D        1048576            0            0            0 no
-6    va           f32  2D        1048576            0            0            0 no
+0    fluxua       f32  2D       16777216            0            0            0 yes
+1    fluxva       f32  2D       16777216            0            0            0 yes
+2    d            f32  3D      335544320            0            0            0 no
+3    dy           f32  3D      335544320            0            0            0 no
+4    dx           f32  2D       16777216            0            0            0 no
+5    ua           f32  2D       16777216            0            0            0 no
+6    va           f32  2D       16777216            0            0            0 no
 
 result: PASS (0 of 7 arrays differ)
-time_old_ms: median 0.723 avg 0.717 min 0.370
-time_new_ms: median 0.648 avg 0.693 min 0.365
-speedup_new_vs_old (median): 1.117
-SUMMARY kernel=ext_flux_update_ status=PASS mismatched_arrays=0 arrays=7 old_median_ms=0.723 new_median_ms=0.648 speedup=1.117
+SAMPLES_MS variant=old 7.586199 7.647646 7.448229 7.544038 7.521992 7.347316 7.338986 7.557291 7.380326 7.558068 7.498209 9.471191 7.555365 5.319112 5.224446 5.341779 5.089836 5.575592 5.160025 5.120052
+SAMPLES_MS variant=new 8.205568 8.250983 8.188130 8.215496 8.217638 8.183673 8.249903 8.184804 8.180671 8.123095 9.631511 10.528914 6.892262 6.712836 6.781028 7.048815 7.098280 7.197234 6.962458 6.983356
+time_old_ms: median 7.414 avg 6.814 min 5.090
+time_new_ms: median 8.182 avg 7.892 min 6.713
+speedup_new_vs_old (median): 0.906
+SUMMARY kernel=ext_flux_update_ status=PASS mismatched_arrays=0 arrays=7 old_median_ms=7.414 new_median_ms=8.182 speedup=0.906
+----------------------------------------------------------------
+Timing statistics (ms)
+variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
+old        20     136.286      6.814      1.253   18.39      6.228      7.401      5.090      5.336      7.414      7.556      9.471    0
+new        20     157.837      7.892      0.975   12.36      7.435      8.348      6.713      7.032      8.182      8.216     10.529    1
+
+comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
+new_vs_old       0.906    0.679     1.053      0.863     -1.078
+
+Notes: total = sum of all samples; std = sample standard deviation (n-1);
+cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;
+outl = Tukey outliers (outside Q1 - 1.5 IQR .. Q3 + 1.5 IQR).
+A_vs_B: speedup of A over B = time(B) / time(A), > 1 means A is faster;
+spdup_med ci95 = percentile bootstrap (2000 resamples); diff_ms = mean(B) - mean(A).

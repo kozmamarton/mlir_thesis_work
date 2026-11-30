@@ -1,0 +1,46 @@
+pom2k differential benchmarks (old = without custom fusion pass, new = with it)
+generated_at_utc: 2026-11-30T20:03:26Z
+target: cpu_parallel
+size: 1024x1024x20
+samples: 20
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
+logs: /home/mkozma/mlir_onlab/examples/pom2k/results/cpu_parallel/logs_20261130T200310Z
+
+kernel                             status         mismatched old_median_ms new_median_ms  speedup
+ext_advq_                          BUILD_FAIL     NA                   NA           NA       NA
+ext_aam_                           BUILD_FAIL     NA                   NA           NA       NA
+ext_advv_                          BUILD_FAIL     NA                   NA           NA       NA
+ext_etf_update_                    BUILD_FAIL     NA                   NA           NA       NA
+ext_smol_adif_                     BUILD_FAIL     NA                   NA           NA       NA
+ext_add_ad_2d_                     BUILD_FAIL     NA                   NA           NA       NA
+ext_apply_filter_                  BUILD_FAIL     NA                   NA           NA       NA
+ext_final_internal_update_         BUILD_FAIL     NA                   NA           NA       NA
+ext_time_internal_forward_         BUILD_FAIL     NA                   NA           NA       NA
+ext_adjust_u_v_                    BUILD_FAIL     NA                   NA           NA       NA
+ext_baropg_                        BUILD_FAIL     NA                   NA           NA       NA
+ext_flux_update_                   BUILD_FAIL     NA                   NA           NA       NA
+ext_uaf_                           BUILD_FAIL     NA                   NA           NA       NA
+ext_advave_                        BUILD_FAIL     NA                   NA           NA       NA
+ext_bcond_1_                       BUILD_FAIL     NA                   NA           NA       NA
+ext_init_horizontal_velocities_    BUILD_FAIL     NA                   NA           NA       NA
+ext_update_turbulane_              BUILD_FAIL     NA                   NA           NA       NA
+ext_bcond_2_                       BUILD_FAIL     NA                   NA           NA       NA
+ext_init_internal_                 NO_FUNCTION    -                     -            -        -
+ext_update_u_v_                    BUILD_FAIL     NA                   NA           NA       NA
+ext_bcond_3_                       BUILD_FAIL     NA                   NA           NA       NA
+ext_profq_                         NO_FUNCTION    -                     -            -        -
+ext_updeta_t_s_                    BUILD_FAIL     NA                   NA           NA       NA
+ext_advt1_                         BUILD_FAIL     NA                   NA           NA       NA
+ext_bcond_5_                       BUILD_FAIL     NA                   NA           NA       NA
+ext_proft_                         BUILD_FAIL     NA                   NA           NA       NA
+ext_vaf_                           BUILD_FAIL     NA                   NA           NA       NA
+ext_dens_                          BUILD_FAIL     NA                   NA           NA       NA
+ext_profu_                         BUILD_FAIL     NA                   NA           NA       NA
+ext_vert_avgs_                     BUILD_FAIL     NA                   NA           NA       NA
+ext_advu_                          BUILD_FAIL     NA                   NA           NA       NA
+ext_elf_update_                    BUILD_FAIL     NA                   NA           NA       NA
+ext_profv_                         BUILD_FAIL     NA                   NA           NA       NA
+
+PASS: 0
+FAIL: 0
+OTHER: 33

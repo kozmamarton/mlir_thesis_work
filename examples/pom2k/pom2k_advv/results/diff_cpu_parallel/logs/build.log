@@ -1,3 +1,4 @@
+using /home/mkozma/.local/bin/clang++ (clang version 23.0.0git (https://github.com/llvm/llvm-project.git b861a289d799b7a2c72fffee7144f84b72c978cf))
 warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
 1 warning generated.
 warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]

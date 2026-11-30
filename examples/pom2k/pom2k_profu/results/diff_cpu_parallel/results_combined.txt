@@ -1,49 +1,65 @@
 ext_profu_ differential benchmark
-timestamp_utc: 2026-11-20T18:17:39Z
+timestamp_utc: 2026-11-30T20:38:17Z
 target: cpu_parallel
-size: 1024x1024x20
+size: 4096x4096x20
 samples: 20
-cpu_model: AMD Ryzen 7 9700X 8-Core Processor
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_profu/results/diff_cpu_parallel/raw/20261120T181739Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_profu/results/diff_cpu_parallel/raw/20261130T203817Z.log
 ----------------------------------------------------------------
 kernel: ext_profu_
 target: cpu_parallel
-size: im=1024 jm=1024 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
-threads: 16
+threads: 64
 global dti2 = 1.32153535
-global im = 1024
-global imm1 = 1023
-global jm = 1024
-global jmm1 = 1023
+global im = 4096
+global imm1 = 4095
+global jm = 4096
+global jmm1 = 4095
 global kb = 20
 global kbm1 = 19
 global kbm2 = 18
 global umol = 1.01578474
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    h            f32  3D       20971520            0            0            0 no
-1    etf          f32  3D       20971520            0            0            0 no
-2    c            f32  3D       20971520            0            0            0 yes
-3    km           f32  3D       20971520            0            0            0 no
-4    a            f32  3D       20971520            0            0            0 yes
-5    dz           f32  3D       20971520            0            0            0 no
-6    dzz          f32  3D       20971520            0            0            0 no
-7    ee           f32  3D       20971520            0            0            0 yes
-8    gg           f32  3D       20971520            0            0            0 yes
-9    wusurf       f32  2D        1048576            0            0            0 no
-10   uf           f32  3D       20971520            0            0            0 yes
-11   tps          f32  2D        1048576            0            0            0 yes
-12   cbc          f32  3D       20971520            0            0            0 no
-13   ub           f32  3D       20971520            0            0            0 no
-14   vb           f32  3D       20971520            0            0            0 no
-15   dum          f32  3D       20971520            0            0            0 no
-16   wubot        f32  2D        1048576            0            0            0 yes
-17   dhloc        f32  2D        1048576            0            0            0 yes
+0    h            f32  3D      335544320            0            0            0 no
+1    etf          f32  3D      335544320            0            0            0 no
+2    c            f32  3D      335544320            0            0            0 yes
+3    km           f32  3D      335544320            0            0            0 no
+4    a            f32  3D      335544320            0            0            0 yes
+5    dz           f32  3D      335544320            0            0            0 no
+6    dzz          f32  3D      335544320            0            0            0 no
+7    ee           f32  3D      335544320            0            0            0 yes
+8    gg           f32  3D      335544320            0            0            0 yes
+9    wusurf       f32  2D       16777216            0            0            0 no
+10   uf           f32  3D      335544320            0            0            0 yes
+11   tps          f32  2D       16777216            0            0            0 yes
+12   cbc          f32  3D      335544320            0            0            0 no
+13   ub           f32  3D      335544320            0            0            0 no
+14   vb           f32  3D      335544320            0            0            0 no
+15   dum          f32  3D      335544320            0            0            0 no
+16   wubot        f32  2D       16777216            0            0            0 yes
+17   dhloc        f32  2D       16777216            0            0            0 yes
 
 result: PASS (0 of 18 arrays differ)
-time_old_ms: median 99.415 avg 103.078 min 85.671
-time_new_ms: median 90.796 avg 93.714 min 80.954
-speedup_new_vs_old (median): 1.095
-SUMMARY kernel=ext_profu_ status=PASS mismatched_arrays=0 arrays=18 old_median_ms=99.415 new_median_ms=90.796 speedup=1.095
+SAMPLES_MS variant=old 1143.320250 1147.674751 1267.621643 1151.689260 1149.447632 1146.245175 1169.804833 1153.639302 1164.462679 1223.181611 1176.656307 1521.734592 1350.164484 1152.109812 1188.704433 1154.184924 1148.518599 1315.565818 1190.622926 1168.198001
+SAMPLES_MS variant=new 1161.760297 1213.113130 1337.678636 1162.660674 1336.439143 1392.025104 1206.036591 1150.950251 1150.887614 1219.096973 1173.763450 1144.054889 1140.287959 1146.939655 1580.079007 1424.932868 1288.905032 1372.377232 1164.528908 1140.869351
+time_old_ms: median 1166.330 avg 1204.177 min 1143.320
+time_new_ms: median 1189.900 avg 1245.369 min 1140.288
+speedup_new_vs_old (median): 0.980
+SUMMARY kernel=ext_profu_ status=PASS mismatched_arrays=0 arrays=18 old_median_ms=1166.330 new_median_ms=1189.900 speedup=0.980
+----------------------------------------------------------------
+Timing statistics (ms)
+variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
+old        20   24083.547   1204.177     94.881    7.88   1159.771   1248.583   1143.320   1151.129   1166.330   1198.763   1521.735    3
+new        20   24907.387   1245.369    123.363    9.91   1187.634   1303.105   1140.288   1150.935   1189.900   1336.749   1580.079    0
+
+comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
+new_vs_old       0.980    0.889     1.018      0.967    -41.192
+
+Notes: total = sum of all samples; std = sample standard deviation (n-1);
+cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;
+outl = Tukey outliers (outside Q1 - 1.5 IQR .. Q3 + 1.5 IQR).
+A_vs_B: speedup of A over B = time(B) / time(A), > 1 means A is faster;
+spdup_med ci95 = percentile bootstrap (2000 resamples); diff_ms = mean(B) - mean(A).

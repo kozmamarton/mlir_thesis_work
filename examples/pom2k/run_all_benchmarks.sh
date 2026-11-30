@@ -10,6 +10,10 @@
 # (gpu_v100: the same, built for sm_70, on a V100 node);
 # gpu_amd runs each kernel's native HIP reference (<kernel dir>/hip_ref.hip) on
 # an AMD GPU (ROCm; chip AMDGPU_CHIP, default gfx1101).
+# Compilers and library paths come from benchmark.conf next to this script.
+# Timing statistics (total, mean, standard deviation, confidence intervals,
+# quartiles, significance tests; see lib/bench_stats.py) are appended to the
+# summary and written to stats_<stamp>_{stats,comparisons,samples}.csv.
 #
 # Usage:
 #   run_all_benchmarks.sh --target cpu_parallel|gpu_a100|gpu_v100|gpu_amd [--size IMxJMxKB]
@@ -35,7 +39,7 @@ KERNELS=""
 SKIP_APPLY=0
 MEMORY=""
 usage() {
-  sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,26p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 while (($# > 0)); do
   case "$1" in
@@ -193,6 +197,22 @@ fi
     done
   fi
 } > "$SUMMARY_CSV"
+# Timing statistics of the kernels that ran in this call (run_diff_kernel.sh
+# removes a kernel's stats before every run, so stale ones are not picked up).
+STATS_PREFIX="$RESULTS_DIR/stats_$STAMP"
+stats_dirs=()
+for k in "${kernel_list[@]}"; do
+  [[ -n "${kdir[$k]-}" ]] && stats_dirs+=("${kdir[$k]}/results/diff_$TARGET")
+done
+if stats_txt="$(python3 -I "$SCRIPT_DIR/lib/bench_stats.py" summary \
+                  --out-prefix "$STATS_PREFIX" "${stats_dirs[@]}")"; then
+  { echo ""; echo "$stats_txt"; } >> "$SUMMARY_TXT"
+  for f in stats comparisons samples; do
+    cp "${STATS_PREFIX}_$f.csv" "$RESULTS_DIR/stats_latest_$f.csv"
+  done
+else
+  echo "computing the timing statistics failed" >&2
+fi
 cp "$SUMMARY_TXT" "$RESULTS_DIR/summary_latest.txt"
 cp "$SUMMARY_CSV" "$RESULTS_DIR/summary_latest.csv"
 
@@ -201,6 +221,7 @@ cat "$SUMMARY_TXT"
 echo ""
 echo "TXT: $SUMMARY_TXT"
 echo "CSV: $SUMMARY_CSV"
+echo "Statistics CSV: ${STATS_PREFIX}_{stats,comparisons,samples}.csv"
 for k in "${kernel_list[@]}"; do
   [[ "${status[$k]}" == "PASS" || "${status[$k]}" == "NO_FUNCTION" ]] || exit 1
 done

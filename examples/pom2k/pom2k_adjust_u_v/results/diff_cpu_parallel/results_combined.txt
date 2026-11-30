@@ -1,34 +1,50 @@
 ext_adjust_u_v_ differential benchmark
-timestamp_utc: 2026-11-20T18:16:41Z
+timestamp_utc: 2026-11-30T20:33:53Z
 target: cpu_parallel
-size: 1024x1024x20
+size: 4096x4096x20
 samples: 20
-cpu_model: AMD Ryzen 7 9700X 8-Core Processor
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_adjust_u_v/results/diff_cpu_parallel/raw/20261120T181641Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_adjust_u_v/results/diff_cpu_parallel/raw/20261130T203353Z.log
 ----------------------------------------------------------------
 kernel: ext_adjust_u_v_
 target: cpu_parallel
-size: im=1024 jm=1024 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
-threads: 16
-global im = 1024
-global jm = 1024
+threads: 64
+global im = 4096
+global jm = 4096
 global kbm1 = 19
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    tps          f32  2D        1048576            0            0            0 yes
-1    u            f32  3D       20971520            0            0            0 yes
-2    v            f32  3D       20971520            0            0            0 yes
-3    dz           f32  3D       20971520            0            0            0 no
-4    utb          f32  2D        1048576            0            0            0 no
-5    utf          f32  2D        1048576            0            0            0 no
-6    vtb          f32  2D        1048576            0            0            0 no
-7    vtf          f32  2D        1048576            0            0            0 no
-8    dt           f32  2D        1048576            0            0            0 no
+0    tps          f32  2D       16777216            0            0            0 yes
+1    u            f32  3D      335544320            0            0            0 yes
+2    v            f32  3D      335544320            0            0            0 yes
+3    dz           f32  3D      335544320            0            0            0 no
+4    utb          f32  2D       16777216            0            0            0 no
+5    utf          f32  2D       16777216            0            0            0 no
+6    vtb          f32  2D       16777216            0            0            0 no
+7    vtf          f32  2D       16777216            0            0            0 no
+8    dt           f32  2D       16777216            0            0            0 no
 
 result: PASS (0 of 9 arrays differ)
-time_old_ms: median 41.050 avg 55.781 min 26.667
-time_new_ms: median 38.823 avg 47.868 min 28.662
-speedup_new_vs_old (median): 1.057
-SUMMARY kernel=ext_adjust_u_v_ status=PASS mismatched_arrays=0 arrays=9 old_median_ms=41.050 new_median_ms=38.823 speedup=1.057
+SAMPLES_MS variant=old 392.048807 323.681588 365.803686 365.807606 331.103602 460.013107 252.410673 256.681042 325.033107 256.865803 250.082016 251.239748 276.238512 286.038422 260.489836 252.258582 250.774753 361.893249 254.931963 305.415759
+SAMPLES_MS variant=new 367.500467 381.226882 373.542953 331.886963 400.697681 398.309379 305.553659 267.593937 388.475143 350.519224 277.921041 259.823376 394.523585 309.503302 260.427469 257.305674 321.291624 257.474827 275.471071 257.584921
+time_old_ms: median 281.138 avg 303.941 min 250.082
+time_new_ms: median 315.397 avg 321.832 min 257.306
+speedup_new_vs_old (median): 0.891
+SUMMARY kernel=ext_adjust_u_v_ status=PASS mismatched_arrays=0 arrays=9 old_median_ms=281.138 new_median_ms=315.397 speedup=0.891
+----------------------------------------------------------------
+Timing statistics (ms)
+variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
+old        20    6078.812    303.941     59.986   19.74    275.866    332.015    250.082    254.302    281.138    338.801    460.013    0
+new        20    6436.633    321.832     55.484   17.24    295.864    347.799    257.306    265.802    315.397    375.464    400.698    0
+
+comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
+new_vs_old       0.891    0.724     1.137      0.944    -17.891
+
+Notes: total = sum of all samples; std = sample standard deviation (n-1);
+cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;
+outl = Tukey outliers (outside Q1 - 1.5 IQR .. Q3 + 1.5 IQR).
+A_vs_B: speedup of A over B = time(B) / time(A), > 1 means A is faster;
+spdup_med ci95 = percentile bootstrap (2000 resamples); diff_ms = mean(B) - mean(A).

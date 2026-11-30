@@ -5,6 +5,11 @@
 # also runs the kernel's native CUDA reference (<kernel dir>/cuda_ref.cu), on
 # gpu_amd its native HIP reference (<kernel dir>/hip_ref.hip).
 #
+# Compilers and library paths: examples/pom2k/benchmark.conf (BENCH_CONF).
+# Besides results_combined.{txt,csv}, a successful run writes the timing
+# statistics of lib/bench_stats.py to results/diff_<target>/{stats,
+# comparisons,samples}.csv.
+#
 # Called through <kernel dir>/run_diff_benchmark.sh, which sets KERNEL and
 # KERNEL_DIR. Usage:
 #   run_diff_benchmark.sh --target cpu_parallel|gpu_a100|gpu_v100|gpu_amd [--size IMxJMxKB]
@@ -21,23 +26,23 @@ set -uo pipefail
 
 LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$LIB_DIR/../../.." && pwd)"
-LLVM_BIN="$PROJECT_ROOT/externals/llvm-project/build/bin"
-LLVM_LIB="$PROJECT_ROOT/externals/llvm-project/build/lib"
-OMP_LIB_DIR="$PROJECT_ROOT/externals/llvm-project/build/runtimes/runtimes-bins/openmp/runtime/src"
+# Toolchain paths (clang/clang++, libomp, llc, nvcc, hipcc, ...): see
+# examples/pom2k/benchmark.conf. Relative paths there are relative to the
+# project root; bare command names are looked up in PATH.
+BENCH_CONF="${BENCH_CONF:-$LIB_DIR/../benchmark.conf}"
+[[ -f "$BENCH_CONF" ]] || { echo "missing toolchain config $BENCH_CONF" >&2; exit 2; }
+# shellcheck source=../benchmark.conf
+source "$BENCH_CONF"
+for var in CLANG CLANGXX OMP_LIB_DIR LLVM_BIN LLVM_LIB NVCC ROCM_PATH HIPCC; do
+  val="${!var-}"
+  [[ -n "$val" && "$val" != /* && "$val" == */* ]] && printf -v "$var" '%s' "$PROJECT_ROOT/$val"
+done
+export AMDGPU_CHIP
 COMPARE_DIR="$PROJECT_ROOT/src/loop_fusion/pom2k/compare"
 CPU_LOWER_SCRIPT="$PROJECT_ROOT/scripts/build_src/pom2k/lower_cpu_to_llvm.sh"
 GPU_LOWER_SCRIPT="$PROJECT_ROOT/scripts/build_src/pom2k/lower_gpu_a100_to_llvm.sh"
 V100_LOWER_SCRIPT="$PROJECT_ROOT/scripts/build_src/pom2k/lower_gpu_v100_to_llvm.sh"
 AMD_LOWER_SCRIPT="$PROJECT_ROOT/scripts/build_src/pom2k/lower_gpu_amd_to_llvm.sh"
-# The CUDA toolkit libmlir_cuda_runtime was built against (see the LLVM build's
-# CMakeCache.txt, CUDAToolkit_BIN_DIR).
-NVCC="${NVCC:-/home/shared/software/cuda/12.3/bin/nvcc}"
-# The ROCm installation libmlir_rocm_runtime was built against (ROCM_PATH in the
-# LLVM build's CMakeCache.txt) and the GPU to compile for (also passed to the
-# lowering script).
-ROCM_PATH="${ROCM_PATH:-/opt/rocm}"
-HIPCC="${HIPCC:-$ROCM_PATH/bin/hipcc}"
-export AMDGPU_CHIP="${AMDGPU_CHIP:-gfx1101}"
 
 : "${KERNEL:?KERNEL must be set (use the kernel's run_diff_benchmark.sh)}"
 : "${KERNEL_DIR:?KERNEL_DIR must be set (use the kernel's run_diff_benchmark.sh)}"
@@ -91,6 +96,10 @@ RAW_FILE="$RAW_DIR/${STAMP}.log"
 TXT_OUT="$RESULTS_DIR/results_combined.txt"
 CSV_OUT="$RESULTS_DIR/results_combined.csv"
 BIN="$KERNEL_DIR/diff_${TARGET}.out"
+# Timing statistics of the last successful run (lib/bench_stats.py); removed up
+# front so that a failed run leaves none behind.
+rm -f "$RESULTS_DIR/stats.csv" "$RESULTS_DIR/comparisons.csv" "$RESULTS_DIR/samples.csv"
+STATS_TXT=""
 
 CPU_MODEL="$(lscpu 2>/dev/null | awk -F: '/Model name:/ {gsub(/^[ \t]+/, "", $2); print $2; exit}')"
 CPU_MODEL="${CPU_MODEL:-unknown}"
@@ -122,6 +131,10 @@ record() {
     echo "raw_output_file: $RAW_FILE"
     echo "----------------------------------------------------------------"
     [[ -f "$RAW_FILE" ]] && cat "$RAW_FILE"
+    if [[ -n "$STATS_TXT" ]]; then
+      echo "----------------------------------------------------------------"
+      echo "$STATS_TXT"
+    fi
   } > "$TXT_OUT"
   if [[ "$TARGET" == "gpu_amd" ]]; then
     printf '%s\n' 'timestamp,kernel,target,size,samples,cpu_model,gpu_model,memory,status,mismatched_arrays,old_median_ms,new_median_ms,hip_median_ms,speedup,speedup_new_vs_hip,raw_output_file' > "$CSV_OUT"
@@ -200,9 +213,10 @@ fi
 
 echo "[$KERNEL] building $BIN"
 build_cpu() {
-  "$LLVM_BIN/clang++" -std=c++17 -O3 "$KERNEL_DIR/$HARNESS" \
-    "$OLD_LL" "$NEW_LL" -fopenmp=libomp -L"$OMP_LIB_DIR" -Wl,-rpath,"$OMP_LIB_DIR" \
-    -o "$BIN"
+  local omp=(-fopenmp=libomp)
+  [[ -n "$OMP_LIB_DIR" ]] && omp+=(-L"$OMP_LIB_DIR" -Wl,-rpath,"$OMP_LIB_DIR")
+  echo "using $CLANGXX ($("$CLANGXX" --version 2>&1 | head -n 1))"
+  "$CLANGXX" -std=c++17 -O3 "$KERNEL_DIR/$HARNESS" "$OLD_LL" "$NEW_LL" "${omp[@]}" -o "$BIN"
 }
 # The LLVM build has no clang/opt, so the lowered host code is compiled with
 # llc; the inputs still carry Polygeist's arm64-apple-macosx triple, which is
@@ -254,6 +268,14 @@ rc="${PIPESTATUS[0]}"
 summary="$(grep '^SUMMARY ' "$RAW_FILE" | tail -n 1)"
 field() { sed -nE "s/.* $1=([^ ]+).*/\1/p" <<< "$summary"; }
 if [[ "$rc" == "0" || "$rc" == "1" ]] && [[ -n "$summary" ]]; then
+  if STATS_TXT="$(python3 -I "$LIB_DIR/bench_stats.py" kernel --raw "$RAW_FILE" \
+                    --kernel "$KERNEL" --target "$TARGET" --size "$SIZE" \
+                    --out-dir "$RESULTS_DIR")"; then
+    echo ""
+    echo "$STATS_TXT"
+  else
+    echo "[$KERNEL] computing the timing statistics failed" >&2
+  fi
   record "$(field status)" "$(field mismatched_arrays)" "$(field old_median_ms)" \
     "$(field new_median_ms)" "$(field speedup)" "$(field "${REF}_median_ms")" \
     "$(field "speedup_new_vs_${REF}")"

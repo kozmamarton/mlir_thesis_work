@@ -1,32 +1,48 @@
 ext_update_turbulane_ differential benchmark
-timestamp_utc: 2026-11-20T18:17:03Z
+timestamp_utc: 2026-11-30T20:35:36Z
 target: cpu_parallel
-size: 1024x1024x20
+size: 4096x4096x20
 samples: 20
-cpu_model: AMD Ryzen 7 9700X 8-Core Processor
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
 status: PASS
-raw_output_file: /home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_update_turbulane/results/diff_cpu_parallel/raw/20261120T181703Z.log
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_update_turbulane/results/diff_cpu_parallel/raw/20261130T203536Z.log
 ----------------------------------------------------------------
 kernel: ext_update_turbulane_
 target: cpu_parallel
-size: im=1024 jm=1024 kb=20
+size: im=4096 jm=4096 kb=20
 samples: 20
-threads: 16
-global im = 1024
-global jm = 1024
+threads: 64
+global im = 4096
+global jm = 4096
 global kb = 20
 
 arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    q2           f32  3D       20971520            0            0            0 yes
-1    q2b          f32  3D       20971520            0            0            0 yes
-2    q2l          f32  3D       20971520            0            0            0 yes
-3    q2lb         f32  3D       20971520            0            0            0 yes
-4    uf           f32  3D       20971520            0            0            0 no
-5    vf           f32  3D       20971520            0            0            0 no
-6    smoth        f32  3D       20971520            0            0            0 no
+0    q2           f32  3D      335544320            0            0            0 yes
+1    q2b          f32  3D      335544320            0            0            0 yes
+2    q2l          f32  3D      335544320            0            0            0 yes
+3    q2lb         f32  3D      335544320            0            0            0 yes
+4    uf           f32  3D      335544320            0            0            0 no
+5    vf           f32  3D      335544320            0            0            0 no
+6    smoth        f32  3D      335544320            0            0            0 no
 
 result: PASS (0 of 7 arrays differ)
-time_old_ms: median 21.231 avg 22.143 min 17.032
-time_new_ms: median 21.901 avg 22.314 min 18.381
-speedup_new_vs_old (median): 0.969
-SUMMARY kernel=ext_update_turbulane_ status=PASS mismatched_arrays=0 arrays=7 old_median_ms=21.231 new_median_ms=21.901 speedup=0.969
+SAMPLES_MS variant=old 98.484097 104.381777 98.493208 98.034939 98.895860 97.975499 99.012743 98.800397 98.374229 98.553265 98.215452 98.384414 98.279402 98.295406 98.426791 98.742968 99.495905 99.071243 99.353534 100.553682
+SAMPLES_MS variant=new 95.240893 176.467077 98.682096 98.652920 99.607574 107.164117 99.452469 99.664078 99.183876 99.016452 98.933926 100.157904 99.161655 99.306054 99.663367 99.713314 101.788706 101.135958 113.685860 112.838245
+time_old_ms: median 98.523 avg 98.991 min 97.975
+time_new_ms: median 99.635 avg 104.976 min 95.241
+speedup_new_vs_old (median): 0.989
+SUMMARY kernel=ext_update_turbulane_ status=PASS mismatched_arrays=0 arrays=7 old_median_ms=98.523 new_median_ms=99.635 speedup=0.989
+----------------------------------------------------------------
+Timing statistics (ms)
+variant     n    total_ms    mean_ms     std_ms    cv_%   ci95_low  ci95_high     min_ms      q1_ms  median_ms      q3_ms     max_ms outl
+old        20    1979.825     98.991      1.401    1.42     98.335     99.647     97.975     98.355     98.523     99.027    104.382    2
+new        20    2099.517    104.976     17.458   16.63     96.805    113.146     95.241     99.125     99.635    101.299    176.467    5
+
+comparison   spdup_med ci95_low ci95_high spdup_mean    diff_ms
+new_vs_old       0.989    0.979     0.995      0.943     -5.985
+
+Notes: total = sum of all samples; std = sample standard deviation (n-1);
+cv_% = std / mean; ci95 = 95% Student-t confidence interval of the mean;
+outl = Tukey outliers (outside Q1 - 1.5 IQR .. Q3 + 1.5 IQR).
+A_vs_B: speedup of A over B = time(B) / time(A), > 1 means A is faster;
+spdup_med ci95 = percentile bootstrap (2000 resamples); diff_ms = mean(B) - mean(A).

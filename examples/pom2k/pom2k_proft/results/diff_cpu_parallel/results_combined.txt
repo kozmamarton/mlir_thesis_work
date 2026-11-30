@@ -1,47 +1,9 @@
 ext_proft_ differential benchmark
-timestamp_utc: 2026-11-20T18:17:29Z
+timestamp_utc: 2026-11-30T20:38:11Z
 target: cpu_parallel
-size: 1024x1024x20
+size: 4096x4096x20
 samples: 20
-cpu_model: AMD Ryzen 7 9700X 8-Core Processor
-status: PASS
-raw_output_file: /home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_proft/results/diff_cpu_parallel/raw/20261120T181729Z.log
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
+status: BUILD_FAIL
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_proft/results/diff_cpu_parallel/raw/20261130T203811Z.log
 ----------------------------------------------------------------
-kernel: ext_proft_
-target: cpu_parallel
-size: im=1024 jm=1024 kb=20
-samples: 20
-threads: 16
-global dti2 = 1.32153535
-global im = 1024
-global jm = 1024
-global kb = 20
-global kbm1 = 19
-global kbm2 = 18
-global ntp = 2
-global umol = 1.01578474
-
-arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    f            f32  3D       20971520            0            0            0 yes
-1    wfsurf       f32  3D       20971520            0            0            0 no
-2    fsurf        f32  3D       20971520            0            0            0 no
-3    nbc          i32  sel             1            0            0            0 no
-4    dh           f32  3D       20971520            0            0            0 yes
-5    h            f32  2D        1048576            0            0            0 no
-6    etf          f32  2D        1048576            0            0            0 no
-7    a            f32  3D       20971520            0            0            0 yes
-8    kh           f32  3D       20971520            0            0            0 no
-9    c            f32  3D       20971520            0            0            0 yes
-10   z            f32  3D       20971520            0            0            0 no
-11   swrad        f32  3D       20971520            0            0            0 no
-12   ee           f32  3D       20971520            0            0            0 yes
-13   gg           f32  3D       20971520            0            0            0 yes
-14   dz           f32  3D       20971520            0            0            0 no
-15   dzz          f32  3D       20971520            0            0            0 no
-16   rad2         f32  3D       20971520            0            0            0 yes
-
-result: PASS (0 of 17 arrays differ)
-time_old_ms: median 60.259 avg 69.819 min 47.286
-time_new_ms: median 62.312 avg 76.490 min 54.038
-speedup_new_vs_old (median): 0.967
-SUMMARY kernel=ext_proft_ status=PASS mismatched_arrays=0 arrays=17 old_median_ms=60.259 new_median_ms=62.312 speedup=0.967

@@ -1,4 +1,9 @@
-warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
-1 warning generated.
-warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
-1 warning generated.
+using /home/mkozma/.local/bin/clang++ (clang version 23.0.0git (https://github.com/llvm/llvm-project.git b861a289d799b7a2c72fffee7144f84b72c978cf))
+/home/mkozma/mlir_onlab/artifacts/llvm/pom2k/cpu/old/ext_smol_adif__cpu_old.ll:88:29: error: expected value token
+   88 |   %79 = fcmp olt float %78, f0x3089705F
+      |                             ^
+1 error generated.
+/home/mkozma/mlir_onlab/artifacts/llvm/pom2k/cpu/new/ext_smol_adif__cpu_new.ll:102:29: error: expected value token
+  102 |   %91 = fcmp olt float %90, f0x3089705F
+      |                             ^
+1 error generated.

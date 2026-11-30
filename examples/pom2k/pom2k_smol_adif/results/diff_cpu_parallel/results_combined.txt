@@ -1,39 +1,9 @@
 ext_smol_adif_ differential benchmark
-timestamp_utc: 2026-11-20T18:16:13Z
+timestamp_utc: 2026-11-30T20:33:06Z
 target: cpu_parallel
-size: 1024x1024x20
+size: 4096x4096x20
 samples: 20
-cpu_model: AMD Ryzen 7 9700X 8-Core Processor
-status: PASS
-raw_output_file: /home/marton/uni/onlab/mlir-tutorial/examples/pom2k/pom2k_smol_adif/results/diff_cpu_parallel/raw/20261120T181613Z.log
+cpu_model: Intel(R) Xeon(R) Gold 6226R CPU @ 2.90GHz
+status: BUILD_FAIL
+raw_output_file: /home/mkozma/mlir_onlab/examples/pom2k/pom2k_smol_adif/results/diff_cpu_parallel/raw/20261130T203306Z.log
 ----------------------------------------------------------------
-kernel: ext_smol_adif_
-target: cpu_parallel
-size: im=1024 jm=1024 kb=20
-samples: 20
-threads: 16
-global dti2 = 1.32153535
-global im = 1024
-global imm1 = 1023
-global jm = 1024
-global jmm1 = 1023
-global kb = 20
-global kbm1 = 19
-
-arg  name         type ext      elements   mismatches      max_abs      max_rel written
-0    xmassflux    f32  3D       20971520            0            0            0 yes
-1    ymassflux    f32  3D       20971520            0            0            0 yes
-2    zwflux       f32  3D       20971520            0            0            0 yes
-3    ff           f32  3D       20971520            0            0            0 yes
-4    sw           f32  3D       20971520            0            0            0 no
-5    fsm          f32  2D        1048576            0            0            0 no
-6    aru          f32  3D       20971520            0            0            0 no
-7    arv          f32  3D       20971520            0            0            0 no
-8    dt           f32  3D       20971520            0            0            0 no
-9    dzz          f32  3D       20971520            0            0            0 no
-
-result: PASS (0 of 10 arrays differ)
-time_old_ms: median 349.636 avg 353.032 min 341.930
-time_new_ms: median 370.947 avg 374.850 min 359.781
-speedup_new_vs_old (median): 0.943
-SUMMARY kernel=ext_smol_adif_ status=PASS mismatched_arrays=0 arrays=10 old_median_ms=349.636 new_median_ms=370.947 speedup=0.943

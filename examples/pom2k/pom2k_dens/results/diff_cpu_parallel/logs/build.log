@@ -1,4 +1,9 @@
-warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
-1 warning generated.
-warning: overriding the module target triple with x86_64-unknown-linux-gnu [-Woverride-module]
-1 warning generated.
+using /home/mkozma/.local/bin/clang++ (clang version 23.0.0git (https://github.com/llvm/llvm-project.git b861a289d799b7a2c72fffee7144f84b72c978cf))
+/home/mkozma/mlir_onlab/artifacts/llvm/pom2k/cpu/old/ext_dens__cpu_old.ll:284:25: error: expected value token
+  284 |   %76 = fmul float %75, f0x3727C5AC
+      |                         ^
+1 error generated.
+/home/mkozma/mlir_onlab/artifacts/llvm/pom2k/cpu/new/ext_dens__cpu_new.ll:284:25: error: expected value token
+  284 |   %76 = fmul float %75, f0x3727C5AC
+      |                         ^
+1 error generated.
