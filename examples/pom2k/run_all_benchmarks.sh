@@ -169,6 +169,8 @@ fi
 header+=("generated_at_utc: $(date -u +"%Y-%m-%dT%H:%M:%SZ")" "target: $TARGET" "size: $SIZE"
          "samples: $SAMPLES" "cpu_model: ${CPU_MODEL:-unknown}")
 [[ -n "$REF" ]] && header+=("gpu_model: ${GPU_MODEL:-unknown}")
+# Device index width of the MLIR kernels (see scripts/build_src/pom2k/lower_gpu_*_to_llvm.sh).
+[[ -n "$REF" ]] && header+=("gpu_index_bitwidth: ${GPU_INDEX_BITWIDTH:-32}")
 [[ "$TARGET" == "cpu_parallel" ]] && header+=("compiler: ${CLANGXX_VERSION:-unknown}")
 [[ -n "$MEMORY" ]] && header+=("memory: $MEMORY")
 header+=("log: $RUN_LOG")

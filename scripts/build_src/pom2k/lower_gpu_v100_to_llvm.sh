@@ -80,8 +80,27 @@ PIPELINE_PASSES=(
   "gpu-kernel-outlining"
   "canonicalize"
   "cse"
-  "gpu-lower-to-nvvm-pipeline{cubin-chip=sm_70 opt-level=3}"
 )
+
+# GPU_INDEX_BITWIDTH (default 32, or 64): bitwidth of `index` in the device
+# code. The upstream pipeline cannot produce 32-bit device code on its own:
+# its module-wide convert-arith-to-llvm lowers the kernels' index arithmetic to
+# i64 before convert-gpu-to-nvvm runs, so setting its index-bitwidth option
+# fails in translation. Instead, each gpu.module is lowered to LLVM here at
+# 32 bits, and the upstream pipeline then finds nothing left to convert there.
+# The host stays 64-bit: gpu-to-llvm has no index-bitwidth option. The launch
+# still passes each index argument (descriptor offsets, sizes, strides, scalar
+# bounds) as an 8-byte i64, and cuLaunchKernel copies only the 4 bytes the
+# kernel declares, the low half on a little-endian host. This is exact as long
+# as every index value fits in a signed i32: the largest is the flat element
+# index of an im*jm*kb array, 335,544,319 at 4096x4096x20.
+GPU_INDEX_BITWIDTH="${GPU_INDEX_BITWIDTH:-32}"
+case "$GPU_INDEX_BITWIDTH" in
+  32) PIPELINE_PASSES+=("gpu.module(lower-affine,convert-scf-to-cf,expand-strided-metadata,convert-gpu-to-nvvm{index-bitwidth=32},canonicalize,cse,reconcile-unrealized-casts)") ;;
+  64) ;;
+  *) echo "Error: GPU_INDEX_BITWIDTH must be 32 or 64, got '$GPU_INDEX_BITWIDTH'" >&2; exit 1 ;;
+esac
+PIPELINE_PASSES+=("gpu-lower-to-nvvm-pipeline{cubin-chip=sm_70 opt-level=3}")
 
 MLIR_OPT_FLAGS=(
   "--allow-unregistered-dialect"
