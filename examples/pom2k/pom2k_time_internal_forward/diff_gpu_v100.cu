@@ -420,6 +420,13 @@ int main(int argc, char **argv) {
       const int v = (s + r) % NUM_VARIANTS;
       times[v].push_back(timedCall(v));
     }
+  // Every sample in measurement order, for lib/bench_stats.py.
+  for (int v = 0; v < NUM_VARIANTS; ++v) {
+    std::printf("SAMPLES_MS variant=%s", kVariantNames[v]);
+    for (double t : times[v])
+      std::printf(" %.6f", t);
+    std::printf("\n");
+  }
   auto avg = [](const std::vector<double> &v) {
     double sum = 0;
     for (double x : v)
