@@ -899,6 +899,16 @@ extern "C" {
 @@GLOBAL_DEFS@@
 void @@KERNEL@@_old(@@PARAMS@@);
 void @@KERNEL@@_new(@@PARAMS@@);
+
+// The MLIR GPU lowering wraps every kernel launch in mgpuStreamCreate /
+// mgpuStreamDestroy (libmlir_rocm_runtime: hipStreamCreate/hipStreamDestroy).
+// On ROCm/WSL that costs about 5.6 ms per launch, far more than the kernels
+// themselves. These definitions take precedence over the runtime library's
+// (the lowered objects are linked into this executable), so the MLIR variants
+// launch on the default stream, like the HIP reference. The lowered code then
+// waits for each launch with mgpuStreamSynchronize on that stream.
+hipStream_t mgpuStreamCreate() { return nullptr; }
+void mgpuStreamDestroy(hipStream_t) {}
 }
 // Defined in hip_ref.hip (C++ linkage, so a signature mismatch fails to link).
 void @@KERNEL@@_hip(@@REF_PARAMS@@);
