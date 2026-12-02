@@ -39,6 +39,16 @@ int kbm2[1];
 float umol[1];
 void ext_profv__old(void *a0_alloc, void *a0_aligned, int64_t a0_offset, int64_t a0_size, int64_t a0_stride, void *a1_alloc, void *a1_aligned, int64_t a1_offset, int64_t a1_size, int64_t a1_stride, void *a2_alloc, void *a2_aligned, int64_t a2_offset, int64_t a2_size, int64_t a2_stride, void *a3_alloc, void *a3_aligned, int64_t a3_offset, int64_t a3_size, int64_t a3_stride, void *a4_alloc, void *a4_aligned, int64_t a4_offset, int64_t a4_size, int64_t a4_stride, void *a5_alloc, void *a5_aligned, int64_t a5_offset, int64_t a5_size, int64_t a5_stride, void *a6_alloc, void *a6_aligned, int64_t a6_offset, int64_t a6_size, int64_t a6_stride, void *a7_alloc, void *a7_aligned, int64_t a7_offset, int64_t a7_size, int64_t a7_stride, void *a8_alloc, void *a8_aligned, int64_t a8_offset, int64_t a8_size, int64_t a8_stride, void *a9_alloc, void *a9_aligned, int64_t a9_offset, int64_t a9_size, int64_t a9_stride, void *a10_alloc, void *a10_aligned, int64_t a10_offset, int64_t a10_size, int64_t a10_stride, void *a11_alloc, void *a11_aligned, int64_t a11_offset, int64_t a11_size, int64_t a11_stride, void *a12_alloc, void *a12_aligned, int64_t a12_offset, int64_t a12_size, int64_t a12_stride, void *a13_alloc, void *a13_aligned, int64_t a13_offset, int64_t a13_size, int64_t a13_stride, void *a14_alloc, void *a14_aligned, int64_t a14_offset, int64_t a14_size, int64_t a14_stride, void *a15_alloc, void *a15_aligned, int64_t a15_offset, int64_t a15_size, int64_t a15_stride, void *a16_alloc, void *a16_aligned, int64_t a16_offset, int64_t a16_size, int64_t a16_stride, void *a17_alloc, void *a17_aligned, int64_t a17_offset, int64_t a17_size, int64_t a17_stride);
 void ext_profv__new(void *a0_alloc, void *a0_aligned, int64_t a0_offset, int64_t a0_size, int64_t a0_stride, void *a1_alloc, void *a1_aligned, int64_t a1_offset, int64_t a1_size, int64_t a1_stride, void *a2_alloc, void *a2_aligned, int64_t a2_offset, int64_t a2_size, int64_t a2_stride, void *a3_alloc, void *a3_aligned, int64_t a3_offset, int64_t a3_size, int64_t a3_stride, void *a4_alloc, void *a4_aligned, int64_t a4_offset, int64_t a4_size, int64_t a4_stride, void *a5_alloc, void *a5_aligned, int64_t a5_offset, int64_t a5_size, int64_t a5_stride, void *a6_alloc, void *a6_aligned, int64_t a6_offset, int64_t a6_size, int64_t a6_stride, void *a7_alloc, void *a7_aligned, int64_t a7_offset, int64_t a7_size, int64_t a7_stride, void *a8_alloc, void *a8_aligned, int64_t a8_offset, int64_t a8_size, int64_t a8_stride, void *a9_alloc, void *a9_aligned, int64_t a9_offset, int64_t a9_size, int64_t a9_stride, void *a10_alloc, void *a10_aligned, int64_t a10_offset, int64_t a10_size, int64_t a10_stride, void *a11_alloc, void *a11_aligned, int64_t a11_offset, int64_t a11_size, int64_t a11_stride, void *a12_alloc, void *a12_aligned, int64_t a12_offset, int64_t a12_size, int64_t a12_stride, void *a13_alloc, void *a13_aligned, int64_t a13_offset, int64_t a13_size, int64_t a13_stride, void *a14_alloc, void *a14_aligned, int64_t a14_offset, int64_t a14_size, int64_t a14_stride, void *a15_alloc, void *a15_aligned, int64_t a15_offset, int64_t a15_size, int64_t a15_stride, void *a16_alloc, void *a16_aligned, int64_t a16_offset, int64_t a16_size, int64_t a16_stride, void *a17_alloc, void *a17_aligned, int64_t a17_offset, int64_t a17_size, int64_t a17_stride);
+
+// The MLIR GPU lowering wraps every kernel launch in mgpuStreamCreate /
+// mgpuStreamDestroy (libmlir_rocm_runtime: hipStreamCreate/hipStreamDestroy).
+// On ROCm/WSL that costs about 5.6 ms per launch, far more than the kernels
+// themselves. These definitions take precedence over the runtime library's
+// (the lowered objects are linked into this executable), so the MLIR variants
+// launch on the default stream, like the HIP reference. The lowered code then
+// waits for each launch with mgpuStreamSynchronize on that stream.
+hipStream_t mgpuStreamCreate() { return nullptr; }
+void mgpuStreamDestroy(hipStream_t) {}
 }
 // Defined in hip_ref.hip (C++ linkage, so a signature mismatch fails to link).
 void ext_profv__hip(float *etf, float *h, float *c, float *km, float *a, float *dz, float *dzz, float *ee, float *gg, float *wvsurf, float *vf, float *tps, float *cbc, float *ub, float *vb, float *dvm, float *wvbot, float *dhloc);
@@ -497,6 +507,13 @@ int main(int argc, char **argv) {
       const int v = (s + r) % NUM_VARIANTS;
       times[v].push_back(timedCall(v));
     }
+  // Every sample in measurement order, for lib/bench_stats.py.
+  for (int v = 0; v < NUM_VARIANTS; ++v) {
+    std::printf("SAMPLES_MS variant=%s", kVariantNames[v]);
+    for (double t : times[v])
+      std::printf(" %.6f", t);
+    std::printf("\n");
+  }
   auto avg = [](const std::vector<double> &v) {
     double sum = 0;
     for (double x : v)

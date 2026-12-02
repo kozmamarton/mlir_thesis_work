@@ -34,6 +34,16 @@ int kb[1];
 int kbm1[1];
 void ext_update_u_v__old(void *a0_alloc, void *a0_aligned, int64_t a0_offset, int64_t a0_size, int64_t a0_stride, void *a1_alloc, void *a1_aligned, int64_t a1_offset, int64_t a1_size, int64_t a1_stride, void *a2_alloc, void *a2_aligned, int64_t a2_offset, int64_t a2_size, int64_t a2_stride, void *a3_alloc, void *a3_aligned, int64_t a3_offset, int64_t a3_size, int64_t a3_stride, void *a4_alloc, void *a4_aligned, int64_t a4_offset, int64_t a4_size, int64_t a4_stride, void *a5_alloc, void *a5_aligned, int64_t a5_offset, int64_t a5_size, int64_t a5_stride, void *a6_alloc, void *a6_aligned, int64_t a6_offset, int64_t a6_size, int64_t a6_stride, void *a7_alloc, void *a7_aligned, int64_t a7_offset, int64_t a7_size, int64_t a7_stride, void *a8_alloc, void *a8_aligned, int64_t a8_offset, int64_t a8_size, int64_t a8_stride);
 void ext_update_u_v__new(void *a0_alloc, void *a0_aligned, int64_t a0_offset, int64_t a0_size, int64_t a0_stride, void *a1_alloc, void *a1_aligned, int64_t a1_offset, int64_t a1_size, int64_t a1_stride, void *a2_alloc, void *a2_aligned, int64_t a2_offset, int64_t a2_size, int64_t a2_stride, void *a3_alloc, void *a3_aligned, int64_t a3_offset, int64_t a3_size, int64_t a3_stride, void *a4_alloc, void *a4_aligned, int64_t a4_offset, int64_t a4_size, int64_t a4_stride, void *a5_alloc, void *a5_aligned, int64_t a5_offset, int64_t a5_size, int64_t a5_stride, void *a6_alloc, void *a6_aligned, int64_t a6_offset, int64_t a6_size, int64_t a6_stride, void *a7_alloc, void *a7_aligned, int64_t a7_offset, int64_t a7_size, int64_t a7_stride, void *a8_alloc, void *a8_aligned, int64_t a8_offset, int64_t a8_size, int64_t a8_stride);
+
+// The MLIR GPU lowering wraps every kernel launch in mgpuStreamCreate /
+// mgpuStreamDestroy (libmlir_rocm_runtime: hipStreamCreate/hipStreamDestroy).
+// On ROCm/WSL that costs about 5.6 ms per launch, far more than the kernels
+// themselves. These definitions take precedence over the runtime library's
+// (the lowered objects are linked into this executable), so the MLIR variants
+// launch on the default stream, like the HIP reference. The lowered code then
+// waits for each launch with mgpuStreamSynchronize on that stream.
+hipStream_t mgpuStreamCreate() { return nullptr; }
+void mgpuStreamDestroy(hipStream_t) {}
 }
 // Defined in hip_ref.hip (C++ linkage, so a signature mismatch fails to link).
 void ext_update_u_v__hip(float *tps, float *u, float *uf, float *ub, float *v, float *vf, float *vb, float *dz, float *smoth);
@@ -446,6 +456,13 @@ int main(int argc, char **argv) {
       const int v = (s + r) % NUM_VARIANTS;
       times[v].push_back(timedCall(v));
     }
+  // Every sample in measurement order, for lib/bench_stats.py.
+  for (int v = 0; v < NUM_VARIANTS; ++v) {
+    std::printf("SAMPLES_MS variant=%s", kVariantNames[v]);
+    for (double t : times[v])
+      std::printf(" %.6f", t);
+    std::printf("\n");
+  }
   auto avg = [](const std::vector<double> &v) {
     double sum = 0;
     for (double x : v)
